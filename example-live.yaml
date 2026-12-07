@@ -1,0 +1,12 @@
+devtype: gwo
+iocname: gwo
+iocprefix: DAFNE:DIAG
+simulate: false
+enable_writes: false
+server: 192.168.190.51
+port: 4001
+profile: /nfs/config/gwo/profile.json
+poll_period: 0.5
+devices:
+- name: GWO
+transport: visa

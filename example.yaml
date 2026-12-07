@@ -1,0 +1,7 @@
+devtype: gwo
+iocname: gwo-test
+iocprefix: TEST:DIAG
+simulate: true
+poll_period: 0.2
+devices:
+- name: GWO

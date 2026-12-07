@@ -1,0 +1,111 @@
+parameters:
+  mode: continuous
+  interval: 0.2
+arguments:
+  inputs:
+    SLM:
+      type: enum
+      source: driver
+      access: rw
+      choices:
+      - Electrons
+      - Positrons
+      value: 0
+    Monitor:
+      type: enum
+      source: driver
+      access: rw
+      choices:
+      - Linac
+      - Acc. Inj
+      - Acc. Ext
+      value: 0
+    Trigger:
+      type: enum
+      source: driver
+      access: rw
+      choices:
+      - Injection
+      - Extraction
+      value: 0
+  outputs:
+    SLMReadback:
+      type: enum
+      source: driver
+      choices:
+      - Unknown
+      - Electrons
+      - Positrons
+      value: 0
+    SLMChannel:
+      type: int
+      source: driver
+      value: -1
+    MonitorReadback:
+      type: enum
+      source: driver
+      choices:
+      - Unknown
+      - Linac
+      - Acc. Inj
+      - Acc. Ext
+      value: 0
+    MonitorChannel:
+      type: int
+      source: driver
+      value: -1
+    TriggerReadback:
+      type: enum
+      source: driver
+      choices:
+      - Unknown
+      - Injection
+      - Extraction
+      value: 0
+    TriggerChannel:
+      type: int
+      source: driver
+      value: -1
+    Simulated:
+      type: bool
+      source: driver
+      value: 0
+    WritesEnabled:
+      type: bool
+      source: driver
+      value: 0
+    Updates:
+      type: int
+      source: driver
+      value: 0
+    LastPoll:
+      type: float
+      source: driver
+      value: 0
+      unit: s
+      prec: 3
+    CommandStatus:
+      type: string
+      source: driver
+      value: ''
+    SLMMismatch:
+      type: bool
+      source: driver
+      value: 1
+      znam: Matched
+      onam: Mismatch
+      alarm_on: MINOR
+    MonitorMismatch:
+      type: bool
+      source: driver
+      value: 1
+      znam: Matched
+      onam: Mismatch
+      alarm_on: MINOR
+    TriggerMismatch:
+      type: bool
+      source: driver
+      value: 1
+      znam: Matched
+      onam: Mismatch
+      alarm_on: MINOR

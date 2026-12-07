@@ -1,0 +1,270 @@
+<?xml version='1.0' encoding='utf-8'?>
+<display version="2.0.0">
+  <name>GWO diagnostic routing</name>
+  <width>900</width>
+  <height>450</height>
+  <macros>
+    <P>TEST:DIAG</P>
+    <R>GWO</R>
+  </macros>
+  <widget type="label" version="2.0.0">
+    <name>title</name>
+    <x>20</x>
+    <y>15</y>
+    <width>640</width>
+    <height>35</height>
+    <text>GWO diagnostic routing — $(P):$(R)</text>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Connected label</name>
+    <x>680</x>
+    <y>20</y>
+    <width>110</width>
+    <height>24</height>
+    <text>Connected</text>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>Connected</name>
+    <x>800</x>
+    <y>20</y>
+    <width>25</width>
+    <height>25</height>
+    <pv_name>$(P):$(R):Connected</pv_name>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Simulation label</name>
+    <x>20</x>
+    <y>60</y>
+    <width>100</width>
+    <height>24</height>
+    <text>Simulation</text>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>Simulated</name>
+    <x>125</x>
+    <y>60</y>
+    <width>25</width>
+    <height>25</height>
+    <pv_name>$(P):$(R):Simulated</pv_name>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Writable label</name>
+    <x>210</x>
+    <y>60</y>
+    <width>110</width>
+    <height>24</height>
+    <text>Writes enabled</text>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>WritesEnabled</name>
+    <x>330</x>
+    <y>60</y>
+    <width>25</width>
+    <height>25</height>
+    <pv_name>$(P):$(R):WritesEnabled</pv_name>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Signal</name>
+    <x>20</x>
+    <y>115</y>
+    <width>120</width>
+    <height>25</height>
+    <text>Signal</text>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Selection</name>
+    <x>160</x>
+    <y>115</y>
+    <width>220</width>
+    <height>25</height>
+    <text>Selection</text>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Readback</name>
+    <x>420</x>
+    <y>115</y>
+    <width>220</width>
+    <height>25</height>
+    <text>Readback</text>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Channel</name>
+    <x>670</x>
+    <y>115</y>
+    <width>90</width>
+    <height>25</height>
+    <text>Channel</text>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Mismatch</name>
+    <x>780</x>
+    <y>115</y>
+    <width>100</width>
+    <height>25</height>
+    <text>Mismatch</text>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Acc. SLM</name>
+    <x>20</x>
+    <y>155</y>
+    <width>120</width>
+    <height>30</height>
+    <text>Acc. SLM</text>
+  </widget>
+  <widget type="combo" version="2.0.0">
+    <name>SLM</name>
+    <x>160</x>
+    <y>155</y>
+    <width>220</width>
+    <height>30</height>
+    <pv_name>$(P):$(R):SLM</pv_name>
+    <items_from_pv>true</items_from_pv>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>SLMReadback</name>
+    <x>420</x>
+    <y>155</y>
+    <width>220</width>
+    <height>30</height>
+    <pv_name>$(P):$(R):SLMReadback</pv_name>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>SLMChannel</name>
+    <x>680</x>
+    <y>155</y>
+    <width>80</width>
+    <height>30</height>
+    <pv_name>$(P):$(R):SLMChannel</pv_name>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>SLMMismatch</name>
+    <x>805</x>
+    <y>155</y>
+    <width>25</width>
+    <height>25</height>
+    <pv_name>$(P):$(R):SLMMismatch</pv_name>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Monitor</name>
+    <x>20</x>
+    <y>210</y>
+    <width>120</width>
+    <height>30</height>
+    <text>Monitor</text>
+  </widget>
+  <widget type="combo" version="2.0.0">
+    <name>Monitor</name>
+    <x>160</x>
+    <y>210</y>
+    <width>220</width>
+    <height>30</height>
+    <pv_name>$(P):$(R):Monitor</pv_name>
+    <items_from_pv>true</items_from_pv>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>MonitorReadback</name>
+    <x>420</x>
+    <y>210</y>
+    <width>220</width>
+    <height>30</height>
+    <pv_name>$(P):$(R):MonitorReadback</pv_name>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>MonitorChannel</name>
+    <x>680</x>
+    <y>210</y>
+    <width>80</width>
+    <height>30</height>
+    <pv_name>$(P):$(R):MonitorChannel</pv_name>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>MonitorMismatch</name>
+    <x>805</x>
+    <y>210</y>
+    <width>25</width>
+    <height>25</height>
+    <pv_name>$(P):$(R):MonitorMismatch</pv_name>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Trigger</name>
+    <x>20</x>
+    <y>265</y>
+    <width>120</width>
+    <height>30</height>
+    <text>Trigger</text>
+  </widget>
+  <widget type="combo" version="2.0.0">
+    <name>Trigger</name>
+    <x>160</x>
+    <y>265</y>
+    <width>220</width>
+    <height>30</height>
+    <pv_name>$(P):$(R):Trigger</pv_name>
+    <items_from_pv>true</items_from_pv>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>TriggerReadback</name>
+    <x>420</x>
+    <y>265</y>
+    <width>220</width>
+    <height>30</height>
+    <pv_name>$(P):$(R):TriggerReadback</pv_name>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>TriggerChannel</name>
+    <x>680</x>
+    <y>265</y>
+    <width>80</width>
+    <height>30</height>
+    <pv_name>$(P):$(R):TriggerChannel</pv_name>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>TriggerMismatch</name>
+    <x>805</x>
+    <y>265</y>
+    <width>25</width>
+    <height>25</height>
+    <pv_name>$(P):$(R):TriggerMismatch</pv_name>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Command status label</name>
+    <x>20</x>
+    <y>330</y>
+    <width>140</width>
+    <height>25</height>
+    <text>Command status</text>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>CommandStatus</name>
+    <x>170</x>
+    <y>330</y>
+    <width>700</width>
+    <height>25</height>
+    <pv_name>$(P):$(R):CommandStatus</pv_name>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Last error label</name>
+    <x>20</x>
+    <y>365</y>
+    <width>140</width>
+    <height>25</height>
+    <text>Last error</text>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>LastErrorLong</name>
+    <x>170</x>
+    <y>365</y>
+    <width>700</width>
+    <height>35</height>
+    <pv_name>$(P):$(R):LastErrorLong</pv_name>
+    <format>6</format>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Help</name>
+    <x>20</x>
+    <y>415</y>
+    <width>850</width>
+    <height>24</height>
+    <text>Selection switches immediately. Readback comes from the device. Configure Moxa serial settings separately.</text>
+  </widget>
+</display>
