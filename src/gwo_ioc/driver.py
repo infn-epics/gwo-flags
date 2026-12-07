@@ -154,8 +154,7 @@ class GWODriver:
         self.settings = {n: 0 for n in CHOICES}
         self.channels = {n: -1 for n in CHOICES}
         self.initialized = set()
-        self.failures = set()
-        self.status = 'Simulation' if self.simulated else 'Awaiting readback'
+        self.status = 'No switches requested'
         self.updates = 0
         self.last_poll = 0.0
         self.last_good = 0.0
@@ -170,12 +169,11 @@ class GWODriver:
     def connect(self):
         self.transport.connect()
         self.fresh = False
-        self.status = 'Simulation' if self.simulated else 'Awaiting readback'
 
     def close(self):
         self.transport.close()
         if self.pending:
-            self.failures.add(self.pending[0])
+            self.status = f'{self.pending[0]}: switch unconfirmed'
         self.pending = None
         self.fresh = False
 
@@ -188,8 +186,7 @@ class GWODriver:
                 channels[name] = protocol.readback(frame, address)
         except Exception:
             self.fresh = False
-            self.status = 'Readback unavailable'
-            self.transport.close()
+            self.close()
             raise
         self.channels = channels
         self.updates += 1
@@ -204,10 +201,8 @@ class GWODriver:
             name, channel = self.pending
             if channels[name] == channel:
                 self.status, self.pending = f'{name}: confirmed', None
-                self.failures.discard(name)
             elif time.monotonic() >= self.deadline:
                 self.status, self.pending = f'{name}: readback timeout', None
-                self.failures.add(name)
         values = {**self.settings, 'Simulated': int(self.simulated), 'WritesEnabled': int(self.writable),
                   'CanWrite': int(self.writable and self.fresh and not self.pending),
                   'DataValid': 1, 'Busy': int(self.pending is not None), 'Updates': self.updates,
@@ -217,7 +212,7 @@ class GWODriver:
             index = section['channels'].index(channel) if channel in section['channels'] else -1
             mismatch = index != self.settings[name]
             state = (3 if self.pending and self.pending[0] == name else
-                     5 if index < 0 else 4 if mismatch or name in self.failures else
+                     5 if index < 0 else 4 if mismatch else
                      1 if channel == 0 else 2)
             values.update({name+'Readback': index+1, name+'Channel': channel,
                            name+'Address': section['address'], name+'Mismatch': int(mismatch),
@@ -249,14 +244,12 @@ class GWODriver:
         except Exception:
             self.fresh = False
             self.transport.close()
-            self.failures.add(name)
             self.status = f'{name}: switch unconfirmed'
             raise
         self.settings[name] = index
         self.pending = name, channel
         self.deadline = time.monotonic() + self.device.command_timeout
         self.status = f'{name}: awaiting readback'
-        self.failures.discard(name)
 
     def command(self, name):
         raise PermissionError(f'{name}: use selection PVs')

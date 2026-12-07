@@ -61,6 +61,7 @@ def live_driver(**kw):
 
 def test_startup_adopts_readback_without_writes_and_readonly_refuses():
     d,bus=live_driver();bus.channels[1]=2
+    assert d.status == 'No switches requested'
     assert d.read(['SLM','SLMReadback','SLMMismatch'])=={'SLM':2,'SLMReadback':3,'SLMMismatch':0}
     assert all(c.startswith(b'R') for c in bus.commands)
     with pytest.raises(PermissionError):d.write('SLM',1)
@@ -78,6 +79,8 @@ def test_confirmation_pending_timeout_and_stale_refusal():
     d.write('Monitor',2);bus.channels[2]=0;d.deadline=0
     assert d.read(['MonitorState','MonitorMismatch'])=={'MonitorState':4,'MonitorMismatch':1}
     assert d.status=='Monitor: readback timeout'
+    bus.channels[2]=2
+    assert d.read(['MonitorState','MonitorMismatch'])=={'MonitorState':2,'MonitorMismatch':0}
     d.last_good=0
     with pytest.raises(ConnectionError):d.write('SLM',2)
 

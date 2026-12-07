@@ -104,7 +104,7 @@ never replays a switch. Steady readbacks do not establish device acquisition fre
 
 The package registers devtype `gwo`. Use `start: pyioc-run`, CA and PVA,
 and a `devices:` list for the epik8s launcher. Image:
-`ghcr.io/infn-epics/gwo-flags:0.2.0`. Version tags trigger tests, Docker build
+`ghcr.io/infn-epics/gwo-flags:0.2.1`. Version tags trigger tests, Docker build
 and GHCR publication in `.github/workflows/ci.yml`.
 
 ```sh
