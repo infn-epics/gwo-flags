@@ -1,103 +1,136 @@
-import json
 from types import SimpleNamespace
 import socket
 import threading
 import time
 
 import pytest
-from gwo_ioc.driver import GWODriver, SocketTransport, load_profile
+from gwo_ioc import protocol
+from gwo_ioc.driver import GWODriver, SocketTransport, SimulatedTransport, routing_table, CHOICES
 
 
 def device(**kw):
-    d=dict(simulate=True,enable_writes=False,profile='',timeout=0.2,command_timeout=0.2,
-           transport='socket',server='127.0.0.1',port=4001)
-    return SimpleNamespace(**(d|kw))
+    return SimpleNamespace(**(dict(simulate=True,enable_writes=False,routing={},timeout=0.1,
+        command_timeout=0.2,poll_period=0.1,server='127.0.0.1',port=4001,character_delay=0)|kw))
 
 
-@pytest.fixture
-def profile(tmp_path):
-    p={'verified':True,'termination':'\r','selectors':{n:{'query':f'{n}?','set':f'{n} {{channel}}',
-       'response':r'CH=(?P<channel>\d+)','ack':'OK','channels':dict(zip(labels,range(1,len(labels)+1)))}
-       for n,labels in {'SLM':['Electrons','Positrons'],'Monitor':['Linac','Acc. Inj','Acc. Ext'],'Trigger':['Injection','Extraction']}.items()}}
-    path=tmp_path/'profile.json'; path.write_text(json.dumps(p)); return str(path)
+def wiring():
+    return {n:{'address':i,'channels':list(range(1,len(labels)))} for i,(n,labels) in enumerate(CHOICES.items(),1)}
 
 
-class FakeTransport:
-    def __init__(self):
-        self.channels=dict(SLM=1,Monitor=1,Trigger=1); self.messages=[]; self.reply=''
-    def connect(self): pass
-    def close(self): pass
-    def write(self,text):
-        self.messages.append(text)
-        if text.endswith('?'): self.reply=f'CH={self.channels[text[:-1]]}'
-        else:
-            name,ch=text.split(); self.channels[name]=int(ch); self.reply='OK'
-    def readline(self): return self.reply
+def test_frames_and_all_status_codes():
+    assert protocol.query(0xAB)==b'RAB\r'
+    assert protocol.select(0xAB,6)==b'WAB06\r'
+    assert protocol.select(1,0)==b'W0100\r'
+    for code,channel in protocol.STATUS_CHANNEL.items():
+        assert protocol.readback(f'RAB{code:02X}\r'.encode(),0xAB)==channel
+    for frame in [b'RAB\r',b'RABC3\r',b'RACC1\r',b'RABC1',b'WAB01\r',b'C1\r']:
+        with pytest.raises(ValueError):protocol.readback(frame,0xAB)
+    with pytest.raises(ValueError):protocol.acknowledgement(b'WAB02\r',0xAB,1)
+    for bad in [0,256,1.5,True]:
+        with pytest.raises(ValueError):protocol.query(bad)
+    for bad in [-1,7,0.5,True]:
+        with pytest.raises(ValueError):protocol.select(1,bad)
 
 
-def test_simulation():
-    d=GWODriver(device()); d.connect()
-    for name,count in [('SLM',2),('Monitor',3),('Trigger',2)]:
-        for index in range(count):
+def test_routing_validation():
+    with pytest.raises(ValueError,match='Missing routing'):routing_table({},False)
+    r=wiring();r['SLM']['channels']=[1,1]
+    with pytest.raises(ValueError,match='distinct'):routing_table(r,False)
+    r=wiring();r['Monitor']['address']=1
+    with pytest.raises(ValueError,match='distinct GWO'):routing_table(r,False)
+
+
+def test_simulator_exercises_codec_and_off():
+    d=GWODriver(device());d.connect();d.read([])
+    for name,choices in CHOICES.items():
+        for index in range(len(choices)):
             d.write(name,index)
-            v=d.read([name,name+'Readback',name+'Channel',name+'Mismatch'])
-            assert list(v.values())==[index,index+1,index+1,0]
-    with pytest.raises(ValueError): d.write('Monitor',3)
-    with pytest.raises(ValueError): d.write('SLM',0.5)
-    with pytest.raises(PermissionError): d.write('Connected',1)
+            v=d.read([name,name+'Readback',name+'Channel',name+'Mismatch','CanWrite'])
+            assert list(v.values())==[index,index+1,index,0,1]
+    assert any(c.startswith(b'W') for c in d.transport.commands)
+    with pytest.raises(ValueError):d.write('SLM',0.5)
+    with pytest.raises(ValueError):d.write('SLM',3)
+    with pytest.raises(PermissionError):d.write('Connected',1)
 
 
-def test_no_unverified_hardware(profile):
-    p=json.loads(open(profile).read()); p['verified']=False
-    open(profile,'w').write(json.dumps(p))
-    with pytest.raises(ValueError,match='not verified'): GWODriver(device(simulate=False,profile=profile))
+def live_driver(**kw):
+    cfg=device(simulate=False,routing=wiring(),**kw)
+    bus=SimulatedTransport(routing_table(cfg.routing,False))
+    d=GWODriver(cfg,bus);d.connect();return d,bus
 
 
-def test_live_readonly_and_confirmation(profile):
-    t=FakeTransport(); d=GWODriver(device(simulate=False,profile=profile),t); d.connect()
-    assert d.read(['SLMReadback'])=={'SLMReadback':1}
-    with pytest.raises(PermissionError): d.write('SLM',1)
-    assert not any(' ' in m for m in t.messages)
-    d.device.enable_writes=True; d.write('SLM',1)
-    assert d.status=='Awaiting readback'
-    with pytest.raises(RuntimeError): d.write('Trigger',1)
-    assert d.read(['SLMReadback'])=={'SLMReadback':2}
-    assert d.status=='Confirmed'
+def test_startup_adopts_readback_without_writes_and_readonly_refuses():
+    d,bus=live_driver();bus.channels[1]=2
+    assert d.read(['SLM','SLMReadback','SLMMismatch'])=={'SLM':2,'SLMReadback':3,'SLMMismatch':0}
+    assert all(c.startswith(b'R') for c in bus.commands)
+    with pytest.raises(PermissionError):d.write('SLM',1)
+    d.close();d.connect();d.read([])
+    assert all(c.startswith(b'R') for c in bus.commands)
 
 
-def test_mismatch_and_timeout(profile):
-    t=FakeTransport(); d=GWODriver(device(simulate=False,profile=profile,enable_writes=True),t)
-    d.write('Monitor',2); t.channels['Monitor']=1; d.deadline=0
-    assert d.read(['MonitorMismatch'])=={'MonitorMismatch':1}
-    assert d.status=='Readback timeout'
-    t.channels['Monitor']=99
-    assert d.read(['MonitorReadback'])=={'MonitorReadback':0}
+def test_confirmation_pending_timeout_and_stale_refusal():
+    d,bus=live_driver(enable_writes=True)
+    with pytest.raises(ConnectionError):d.write('SLM',1)
+    d.read([]);d.write('SLM',1)
+    with pytest.raises(RuntimeError):d.write('Monitor',1)
+    assert d.read(['SLMReadback','Busy'])=={'SLMReadback':2,'Busy':0}
+    assert d.status=='SLM: confirmed'
+    d.write('Monitor',2);bus.channels[2]=0;d.deadline=0
+    assert d.read(['MonitorState','MonitorMismatch'])=={'MonitorState':4,'MonitorMismatch':1}
+    assert d.status=='Monitor: readback timeout'
+    d.last_good=0
+    with pytest.raises(ConnectionError):d.write('SLM',2)
 
 
-def test_bad_reply(profile):
-    t=FakeTransport(); d=GWODriver(device(simulate=False,profile=profile),t)
-    t.readline=lambda:'garbage'
-    with pytest.raises(ValueError,match='unexpected serial reply'): d.read(['SLMReadback'])
+def test_echo_cannot_confirm_actual_hardware_and_no_replay():
+    d,bus=live_driver(enable_writes=True);d.read([]);d.write('SLM',1)
+    bus.channels[1]=0
+    assert d.read(['Busy','SLMState'])=={'Busy':1,'SLMState':3}
+    d.close();d.connect();d.read([])
+    assert len([x for x in bus.commands if x.startswith(b'W')])==1
+    assert d.read(['SLMState'])=={'SLMState':4}
+    bus.channels[1]=6
+    assert d.read(['SLMReadback','SLMState'])=={'SLMReadback':0,'SLMState':5}
 
 
-def test_partial_tcp_reply():
-    listener=socket.socket(); listener.bind(('127.0.0.1',0)); listener.listen()
+def tcp_reply(parts):
+    listener=socket.socket();listener.bind(('127.0.0.1',0));listener.listen()
+    port=listener.getsockname()[1]
     def serve():
         with listener:
             conn,_=listener.accept()
             with conn:
-                assert conn.recv(100)==b'Q\r'
-                for chunk in [b'CH',b'=2',b'\rNEXT\r']:
-                    conn.sendall(chunk)
-    thread=threading.Thread(target=serve); thread.start()
-    transport=SocketTransport('127.0.0.1',listener.getsockname()[1],1,'\r')
-    transport.connect(); transport.write('Q')
-    assert transport.readline()=='CH=2'; assert transport.readline()=='NEXT'
-    transport.close(); thread.join(timeout=2)
+                request=b''
+                while b'\r' not in request:request+=conn.recv(64)
+                assert request==b'R01\r'
+                for part in parts:
+                    conn.sendall(part)
+                time.sleep(0.15)
+    t=threading.Thread(target=serve);t.start()
+    return port,t
 
 
-def test_live_uses_tcp_socket(profile):
-    d=GWODriver(device(simulate=False,profile=profile,server='192.168.190.51'))
-    assert isinstance(d.transport, SocketTransport)
+def test_fragmented_and_coalesced_echo_plus_reply():
+    port,t=tcp_reply([b'R01\rR0',b'1C',b'1\r'])
+    transport=SocketTransport('127.0.0.1',port,0.1,0)
+    try:
+        transport.connect()
+        assert transport.exchange(b'R01\r',skip_echo=True)==b'R01C1\r'
+    finally:transport.close();t.join(2)
+
+
+def test_echo_only_fails_and_closes_stream():
+    port,t=tcp_reply([b'R01\r'])
+    transport=SocketTransport('127.0.0.1',port,0.05,0)
+    try:
+        transport.connect()
+        with pytest.raises((TimeoutError,socket.timeout)):transport.exchange(b'R01\r',skip_echo=True)
+        assert transport.sock is None
+    finally:transport.close();t.join(2)
+
+
+def test_real_transport_selected_without_connecting():
+    d=GWODriver(device(simulate=False,routing=wiring(),server='192.168.190.51'))
+    assert isinstance(d.transport,SocketTransport)
     assert (d.transport.host,d.transport.port)==('192.168.190.51',4001)
-    assert d.transport.sock is None  # construction never connects or sends a command
+    assert d.transport.sock is None

@@ -3,7 +3,7 @@ name: gwo
 description: GWO diagnostic signal multiplexer control
 devgroup: diag
 image: ghcr.io/infn-epics/gwo-flags
-version: 0.1.0
+version: 0.2.0
 entrypoint: gwo_ioc.ioc:run
 protocols:
 - ca
@@ -57,23 +57,26 @@ devices:
       max: 60
       unit: s
       description: Reply timeout
-    profile:
-      type: string
-      default: ''
-      description: Verified serial protocol and selector channel mapping JSON file
     enable_writes:
       type: bool
       default: false
-      description: Enable live SETT commands; requires a verified profile
+      description: Allow live hardware switching; default is read-only
     command_timeout:
       type: float
       default: 3.0
       min: 0.1
       max: 60
       unit: s
-    transport:
-      type: enum
-      choices:
-      - socket
-      default: socket
-      description: Direct TCP socket to the Moxa serial server
+    routing:
+      type: map
+      default: {}
+      description: 'Wiring only: SLM, Monitor, Trigger maps with address (1..255)
+        and channels in selection-label order; Off always uses channel 0. Required
+        for live operation.'
+    character_delay:
+      type: float
+      default: 0.01
+      min: 0
+      max: 0.1
+      unit: s
+      description: Pause between serial characters, matching the legacy 10 ms writer

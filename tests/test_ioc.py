@@ -6,6 +6,9 @@ import socket
 import subprocess
 import sys
 import time
+import threading
+import yaml
+from gwo_ioc import protocol
 
 import pytest
 
@@ -54,14 +57,51 @@ def put(pv, value):
 
 
 @pytest.fixture(scope="module", autouse=True)
-def ioc():
-    proc = subprocess.Popen([sys.executable, "-m", "epik8s_pyioc.runner", str(EXAMPLE), "--spec", str(EXAMPLE.parent / "src/gwo_ioc/pyioc.yaml")], env=_server_env(PORT, PYTHONPATH=str(EXAMPLE.parent / "src")))
+def ioc(tmp_path_factory):
+    listener = socket.socket(); listener.bind(("127.0.0.1", 0)); listener.listen(); listener.settimeout(0.1)
+    bus_port = listener.getsockname()[1]
+    stop = threading.Event()
+    bus = {"channels": {1: 0, 2: 0, 3: 0}, "writes": [], "bad": False}
+    def serve():
+        while not stop.is_set():
+            try: conn, _ = listener.accept()
+            except socket.timeout: continue
+            except OSError: return
+            with conn:
+                conn.settimeout(0.1); data = b""
+                while not stop.is_set():
+                    try: chunk = conn.recv(64)
+                    except socket.timeout: continue
+                    except OSError: break
+                    if not chunk: break
+                    data += chunk
+                    while b"\r" in data:
+                        frame, data = data.split(b"\r", 1); frame += b"\r"
+                        address = int(frame[1:3], 16)
+                        if frame.startswith(b"R"):
+                            code = 0xC3 if bus["bad"] else protocol.CHANNEL_STATUS[bus["channels"][address]]
+                            reply = f"R{address:02X}{code:02X}\r".encode()
+                        else:
+                            bus["writes"].append(frame)
+                            bus["channels"][address] = int(frame[3:5]); reply = frame
+                        try: conn.sendall(reply)
+                        except OSError: break
+    thread = threading.Thread(target=serve); thread.start()
+    config = yaml.safe_load(EXAMPLE.read_text())
+    config["devices"].append(dict(name="LIVE", simulate=False, server="127.0.0.1", port=bus_port,
+        enable_writes=True, character_delay=0, timeout=0.2, poll_period=0.1,
+        routing={n: dict(address=i, channels=list(range(1, count+1)))
+                 for i,(n,count) in enumerate((("SLM",2),("Monitor",3),("Trigger",2)),1)}))
+    local = tmp_path_factory.mktemp("ioc") / "config.yaml"; local.write_text(yaml.safe_dump(config))
+    proc = subprocess.Popen([sys.executable, "-m", "epik8s_pyioc.runner", str(local), "--spec", str(EXAMPLE.parent / "src/gwo_ioc/pyioc.yaml")], env=_server_env(PORT, PYTHONPATH=str(EXAMPLE.parent / "src")))
     try:
         assert _wait(lambda: get("Connected") == 1, 30), "IOC did not start"
-        yield
+        assert _wait(lambda: live_get("DataValid") == 1, 15)
+        yield bus
     finally:
         proc.terminate()
         proc.wait(timeout=15)
+        stop.set(); listener.close(); thread.join(timeout=3)
 
 
 def test_selection_and_readback():
@@ -75,3 +115,34 @@ def test_selection_and_readback():
     assert get('LastError') == ''
     assert get('Connected') == 1
     assert get('SLM.DESC') is not None
+
+
+def live_get(name):
+    return epics.caget('TEST:DIAG:LIVE:'+name, timeout=2)
+
+
+def test_live_tcp_switch_and_startup(ioc):
+    assert ioc['writes'] == []
+    assert live_get('SLMReadback') == 1  # Off
+    assert epics.caput('TEST:DIAG:LIVE:SLM', 2, wait=True, timeout=3) == 1
+    assert _wait(lambda: live_get('SLMReadback') == 3)
+    assert ioc['writes'] == [b'W0102\r']
+    assert live_get('SLMState') == 2  # selected after a real R reply
+
+
+def test_disconnect_invalidates_and_reconnect_republishes_same_readback(ioc):
+    ioc['bad'] = True
+    try:
+        assert _wait(lambda: live_get('Connected') == 0)
+        assert live_get('SLMReadback') == 0
+        assert live_get('CanWrite') == 0
+        assert live_get('DataValid') == 0
+        assert live_get('SLMState') == 0
+        previous_age = live_get('DataAge')
+        assert _wait(lambda: live_get('DataAge') > previous_age + 0.1)
+    finally:
+        ioc['bad'] = False
+    assert _wait(lambda: live_get('DataValid') == 1, 15)
+    assert _wait(lambda: live_get('SLMReadback') == 3)  # same value as before the outage
+    assert _wait(lambda: live_get('CanWrite') == 1)
+    assert ioc['writes'] == [b'W0102\r']  # no replay on reconnect

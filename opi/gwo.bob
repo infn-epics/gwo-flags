@@ -1,270 +1,868 @@
 <?xml version='1.0' encoding='utf-8'?>
 <display version="2.0.0">
-  <name>GWO diagnostic routing</name>
-  <width>900</width>
-  <height>450</height>
-  <macros>
-    <P>TEST:DIAG</P>
-    <R>GWO</R>
-  </macros>
-  <widget type="label" version="2.0.0">
-    <name>title</name>
-    <x>20</x>
-    <y>15</y>
-    <width>640</width>
-    <height>35</height>
-    <text>GWO diagnostic routing — $(P):$(R)</text>
+  <name>GWO signal routing</name>
+  <width>960</width>
+  <height>526</height>
+  <background_color>
+    <color red="237" green="242" blue="247" />
+  </background_color>
+  <widget type="rectangle" version="2.0.0">
+    <name>header</name>
+    <x>0</x>
+    <y>0</y>
+    <width>960</width>
+    <height>64</height>
+    <background_color>
+      <color red="24" green="43" blue="65" />
+    </background_color>
+    <transparent>false</transparent>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="REGULAR" />
+    </font>
   </widget>
   <widget type="label" version="2.0.0">
-    <name>Connected label</name>
-    <x>680</x>
-    <y>20</y>
-    <width>110</width>
+    <name>GWO signal routing</name>
+    <x>24</x>
+    <y>10</y>
+    <width>600</width>
+    <height>30</height>
+    <text>GWO signal routing</text>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="22.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>$(P):$(R)</name>
+    <x>26</x>
+    <y>40</y>
+    <width>600</width>
+    <height>18</height>
+    <text>$(P):$(R)</text>
+    <foreground_color>
+      <color red="185" green="205" blue="225" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Connection</name>
+    <x>24</x>
+    <y>83</y>
+    <width>100</width>
     <height>24</height>
-    <text>Connected</text>
+    <text>Connection</text>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="led" version="2.0.0">
     <name>Connected</name>
-    <x>800</x>
-    <y>20</y>
-    <width>25</width>
-    <height>25</height>
+    <x>124</x>
+    <y>85</y>
+    <width>18</width>
+    <height>18</height>
     <pv_name>$(P):$(R):Connected</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="REGULAR" />
+    </font>
+    <on_color>
+      <color red="32" green="151" blue="92" />
+    </on_color>
+    <off_color>
+      <color red="200" green="51" blue="61" />
+    </off_color>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Connected</name>
+    <x>150</x>
+    <y>80</y>
+    <width>150</width>
+    <height>26</height>
+    <pv_name>$(P):$(R):Connected</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="label" version="2.0.0">
-    <name>Simulation label</name>
-    <x>20</x>
-    <y>60</y>
+    <name>Mode</name>
+    <x>340</x>
+    <y>83</y>
+    <width>50</width>
+    <height>24</height>
+    <text>Mode</text>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Simulated</name>
+    <x>395</x>
+    <y>80</y>
+    <width>135</width>
+    <height>26</height>
+    <pv_name>$(P):$(R):Simulated</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>WritesEnabled</name>
+    <x>575</x>
+    <y>80</y>
+    <width>170</width>
+    <height>26</height>
+    <pv_name>$(P):$(R):WritesEnabled</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Readback age</name>
+    <x>775</x>
+    <y>83</y>
     <width>100</width>
     <height>24</height>
-    <text>Simulation</text>
+    <text>Readback age</text>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
   </widget>
-  <widget type="led" version="2.0.0">
-    <name>Simulated</name>
-    <x>125</x>
-    <y>60</y>
-    <width>25</width>
-    <height>25</height>
-    <pv_name>$(P):$(R):Simulated</pv_name>
-  </widget>
-  <widget type="label" version="2.0.0">
-    <name>Writable label</name>
-    <x>210</x>
-    <y>60</y>
-    <width>110</width>
-    <height>24</height>
-    <text>Writes enabled</text>
-  </widget>
-  <widget type="led" version="2.0.0">
-    <name>WritesEnabled</name>
-    <x>330</x>
-    <y>60</y>
-    <width>25</width>
-    <height>25</height>
-    <pv_name>$(P):$(R):WritesEnabled</pv_name>
+  <widget type="textupdate" version="2.0.0">
+    <name>DataAge</name>
+    <x>875</x>
+    <y>80</y>
+    <width>65</width>
+    <height>26</height>
+    <pv_name>$(P):$(R):DataAge</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+    <precision>1</precision>
+    <show_units>true</show_units>
   </widget>
   <widget type="label" version="2.0.0">
     <name>Signal</name>
-    <x>20</x>
-    <y>115</y>
-    <width>120</width>
-    <height>25</height>
+    <x>35</x>
+    <y>119</y>
+    <width>170</width>
+    <height>24</height>
     <text>Signal</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="label" version="2.0.0">
-    <name>Selection</name>
-    <x>160</x>
-    <y>115</y>
+    <name>Select</name>
+    <x>230</x>
+    <y>119</y>
+    <width>215</width>
+    <height>24</height>
+    <text>Select</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Actual</name>
+    <x>470</x>
+    <y>119</y>
     <width>220</width>
-    <height>25</height>
-    <text>Selection</text>
+    <height>24</height>
+    <text>Actual</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="label" version="2.0.0">
-    <name>Readback</name>
-    <x>420</x>
-    <y>115</y>
-    <width>220</width>
-    <height>25</height>
-    <text>Readback</text>
+    <name>Status</name>
+    <x>720</x>
+    <y>119</y>
+    <width>200</width>
+    <height>24</height>
+    <text>Status</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
   </widget>
-  <widget type="label" version="2.0.0">
-    <name>Channel</name>
-    <x>670</x>
-    <y>115</y>
-    <width>90</width>
-    <height>25</height>
-    <text>Channel</text>
-  </widget>
-  <widget type="label" version="2.0.0">
-    <name>Mismatch</name>
-    <x>780</x>
-    <y>115</y>
-    <width>100</width>
-    <height>25</height>
-    <text>Mismatch</text>
+  <widget type="rectangle" version="2.0.0">
+    <name>SLMCard</name>
+    <x>20</x>
+    <y>150</y>
+    <width>920</width>
+    <height>70</height>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+    <transparent>false</transparent>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="REGULAR" />
+    </font>
   </widget>
   <widget type="label" version="2.0.0">
     <name>Acc. SLM</name>
-    <x>20</x>
-    <y>155</y>
-    <width>120</width>
-    <height>30</height>
+    <x>35</x>
+    <y>159</y>
+    <width>180</width>
+    <height>28</height>
     <text>Acc. SLM</text>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="16.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Address</name>
+    <x>35</x>
+    <y>191</y>
+    <width>70</width>
+    <height>20</height>
+    <text>Address</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>SLMAddress</name>
+    <x>105</x>
+    <y>189</y>
+    <width>65</width>
+    <height>22</height>
+    <pv_name>$(P):$(R):SLMAddress</pv_name>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="combo" version="2.0.0">
     <name>SLM</name>
-    <x>160</x>
-    <y>155</y>
-    <width>220</width>
-    <height>30</height>
+    <x>230</x>
+    <y>163</y>
+    <width>215</width>
+    <height>36</height>
     <pv_name>$(P):$(R):SLM</pv_name>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+    <transparent>false</transparent>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="15.0" style="REGULAR" />
+    </font>
     <items_from_pv>true</items_from_pv>
+    <enabled>false</enabled>
+    <tooltip>Switch this signal immediately. Off opens all inputs on this multiplexer.</tooltip>
+    <rules>
+      <rule name="Control available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CanWrite</pv_name>
+      </rule>
+    </rules>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>SLMReadback</name>
-    <x>420</x>
-    <y>155</y>
+    <x>470</x>
+    <y>163</y>
     <width>220</width>
-    <height>30</height>
+    <height>36</height>
     <pv_name>$(P):$(R):SLMReadback</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="17.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>SLMState</name>
+    <x>720</x>
+    <y>158</y>
+    <width>200</width>
+    <height>30</height>
+    <pv_name>$(P):$(R):SLMState</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+    <rules>
+      <rule name="State color" prop_id="foreground_color" out_exp="false">
+        <exp bool_exp="pv0 == 0">
+          <value>
+            <color red="91" green="108" blue="124" />
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 1">
+          <value>
+            <color red="91" green="108" blue="124" />
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 2">
+          <value>
+            <color red="32" green="151" blue="92" />
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 3">
+          <value>
+            <color red="227" green="159" blue="35" />
+          </value>
+        </exp>
+        <exp bool_exp="pv0 &gt;= 4">
+          <value>
+            <color red="200" green="51" blue="61" />
+          </value>
+        </exp>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Channel</name>
+    <x>720</x>
+    <y>191</y>
+    <width>65</width>
+    <height>20</height>
+    <text>Channel</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>SLMChannel</name>
-    <x>680</x>
-    <y>155</y>
-    <width>80</width>
-    <height>30</height>
+    <x>790</x>
+    <y>189</y>
+    <width>55</width>
+    <height>22</height>
     <pv_name>$(P):$(R):SLMChannel</pv_name>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
   </widget>
-  <widget type="led" version="2.0.0">
-    <name>SLMMismatch</name>
-    <x>805</x>
-    <y>155</y>
-    <width>25</width>
-    <height>25</height>
-    <pv_name>$(P):$(R):SLMMismatch</pv_name>
+  <widget type="rectangle" version="2.0.0">
+    <name>MonitorCard</name>
+    <x>20</x>
+    <y>230</y>
+    <width>920</width>
+    <height>70</height>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+    <transparent>false</transparent>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="REGULAR" />
+    </font>
   </widget>
   <widget type="label" version="2.0.0">
     <name>Monitor</name>
-    <x>20</x>
-    <y>210</y>
-    <width>120</width>
-    <height>30</height>
+    <x>35</x>
+    <y>239</y>
+    <width>180</width>
+    <height>28</height>
     <text>Monitor</text>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="16.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Address</name>
+    <x>35</x>
+    <y>271</y>
+    <width>70</width>
+    <height>20</height>
+    <text>Address</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>MonitorAddress</name>
+    <x>105</x>
+    <y>269</y>
+    <width>65</width>
+    <height>22</height>
+    <pv_name>$(P):$(R):MonitorAddress</pv_name>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="combo" version="2.0.0">
     <name>Monitor</name>
-    <x>160</x>
-    <y>210</y>
-    <width>220</width>
-    <height>30</height>
+    <x>230</x>
+    <y>243</y>
+    <width>215</width>
+    <height>36</height>
     <pv_name>$(P):$(R):Monitor</pv_name>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+    <transparent>false</transparent>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="15.0" style="REGULAR" />
+    </font>
     <items_from_pv>true</items_from_pv>
+    <enabled>false</enabled>
+    <tooltip>Switch this signal immediately. Off opens all inputs on this multiplexer.</tooltip>
+    <rules>
+      <rule name="Control available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CanWrite</pv_name>
+      </rule>
+    </rules>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>MonitorReadback</name>
-    <x>420</x>
-    <y>210</y>
+    <x>470</x>
+    <y>243</y>
     <width>220</width>
-    <height>30</height>
+    <height>36</height>
     <pv_name>$(P):$(R):MonitorReadback</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="17.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>MonitorState</name>
+    <x>720</x>
+    <y>238</y>
+    <width>200</width>
+    <height>30</height>
+    <pv_name>$(P):$(R):MonitorState</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+    <rules>
+      <rule name="State color" prop_id="foreground_color" out_exp="false">
+        <exp bool_exp="pv0 == 0">
+          <value>
+            <color red="91" green="108" blue="124" />
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 1">
+          <value>
+            <color red="91" green="108" blue="124" />
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 2">
+          <value>
+            <color red="32" green="151" blue="92" />
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 3">
+          <value>
+            <color red="227" green="159" blue="35" />
+          </value>
+        </exp>
+        <exp bool_exp="pv0 &gt;= 4">
+          <value>
+            <color red="200" green="51" blue="61" />
+          </value>
+        </exp>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Channel</name>
+    <x>720</x>
+    <y>271</y>
+    <width>65</width>
+    <height>20</height>
+    <text>Channel</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>MonitorChannel</name>
-    <x>680</x>
-    <y>210</y>
-    <width>80</width>
-    <height>30</height>
+    <x>790</x>
+    <y>269</y>
+    <width>55</width>
+    <height>22</height>
     <pv_name>$(P):$(R):MonitorChannel</pv_name>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
   </widget>
-  <widget type="led" version="2.0.0">
-    <name>MonitorMismatch</name>
-    <x>805</x>
-    <y>210</y>
-    <width>25</width>
-    <height>25</height>
-    <pv_name>$(P):$(R):MonitorMismatch</pv_name>
+  <widget type="rectangle" version="2.0.0">
+    <name>TriggerCard</name>
+    <x>20</x>
+    <y>310</y>
+    <width>920</width>
+    <height>70</height>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+    <transparent>false</transparent>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="REGULAR" />
+    </font>
   </widget>
   <widget type="label" version="2.0.0">
     <name>Trigger</name>
-    <x>20</x>
-    <y>265</y>
-    <width>120</width>
-    <height>30</height>
+    <x>35</x>
+    <y>319</y>
+    <width>180</width>
+    <height>28</height>
     <text>Trigger</text>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="16.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Address</name>
+    <x>35</x>
+    <y>351</y>
+    <width>70</width>
+    <height>20</height>
+    <text>Address</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>TriggerAddress</name>
+    <x>105</x>
+    <y>349</y>
+    <width>65</width>
+    <height>22</height>
+    <pv_name>$(P):$(R):TriggerAddress</pv_name>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="combo" version="2.0.0">
     <name>Trigger</name>
-    <x>160</x>
-    <y>265</y>
-    <width>220</width>
-    <height>30</height>
+    <x>230</x>
+    <y>323</y>
+    <width>215</width>
+    <height>36</height>
     <pv_name>$(P):$(R):Trigger</pv_name>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+    <transparent>false</transparent>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="15.0" style="REGULAR" />
+    </font>
     <items_from_pv>true</items_from_pv>
+    <enabled>false</enabled>
+    <tooltip>Switch this signal immediately. Off opens all inputs on this multiplexer.</tooltip>
+    <rules>
+      <rule name="Control available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CanWrite</pv_name>
+      </rule>
+    </rules>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>TriggerReadback</name>
-    <x>420</x>
-    <y>265</y>
+    <x>470</x>
+    <y>323</y>
     <width>220</width>
-    <height>30</height>
+    <height>36</height>
     <pv_name>$(P):$(R):TriggerReadback</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="17.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>TriggerState</name>
+    <x>720</x>
+    <y>318</y>
+    <width>200</width>
+    <height>30</height>
+    <pv_name>$(P):$(R):TriggerState</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+    <rules>
+      <rule name="State color" prop_id="foreground_color" out_exp="false">
+        <exp bool_exp="pv0 == 0">
+          <value>
+            <color red="91" green="108" blue="124" />
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 1">
+          <value>
+            <color red="91" green="108" blue="124" />
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 2">
+          <value>
+            <color red="32" green="151" blue="92" />
+          </value>
+        </exp>
+        <exp bool_exp="pv0 == 3">
+          <value>
+            <color red="227" green="159" blue="35" />
+          </value>
+        </exp>
+        <exp bool_exp="pv0 &gt;= 4">
+          <value>
+            <color red="200" green="51" blue="61" />
+          </value>
+        </exp>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Channel</name>
+    <x>720</x>
+    <y>351</y>
+    <width>65</width>
+    <height>20</height>
+    <text>Channel</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>TriggerChannel</name>
-    <x>680</x>
-    <y>265</y>
-    <width>80</width>
-    <height>30</height>
+    <x>790</x>
+    <y>349</y>
+    <width>55</width>
+    <height>22</height>
     <pv_name>$(P):$(R):TriggerChannel</pv_name>
-  </widget>
-  <widget type="led" version="2.0.0">
-    <name>TriggerMismatch</name>
-    <x>805</x>
-    <y>265</y>
-    <width>25</width>
-    <height>25</height>
-    <pv_name>$(P):$(R):TriggerMismatch</pv_name>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="label" version="2.0.0">
-    <name>Command status label</name>
-    <x>20</x>
-    <y>330</y>
-    <width>140</width>
-    <height>25</height>
-    <text>Command status</text>
+    <name>Last switch</name>
+    <x>24</x>
+    <y>402</y>
+    <width>110</width>
+    <height>24</height>
+    <text>Last switch</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>CommandStatus</name>
-    <x>170</x>
-    <y>330</y>
-    <width>700</width>
-    <height>25</height>
+    <x>140</x>
+    <y>397</y>
+    <width>795</width>
+    <height>30</height>
     <pv_name>$(P):$(R):CommandStatus</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="label" version="2.0.0">
-    <name>Last error label</name>
-    <x>20</x>
-    <y>365</y>
-    <width>140</width>
-    <height>25</height>
-    <text>Last error</text>
+    <name>Error</name>
+    <x>24</x>
+    <y>444</y>
+    <width>100</width>
+    <height>24</height>
+    <text>Error</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>LastErrorLong</name>
-    <x>170</x>
-    <y>365</y>
-    <width>700</width>
-    <height>35</height>
+    <x>140</x>
+    <y>435</y>
+    <width>795</width>
+    <height>42</height>
     <pv_name>$(P):$(R):LastErrorLong</pv_name>
+    <foreground_color>
+      <color red="200" green="51" blue="61" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
     <format>6</format>
   </widget>
   <widget type="label" version="2.0.0">
-    <name>Help</name>
-    <x>20</x>
-    <y>415</y>
-    <width>850</width>
-    <height>24</height>
-    <text>Selection switches immediately. Readback comes from the device. Configure Moxa serial settings separately.</text>
+    <name>Selections switch immediately. Off disconnects all inputs on the selected multiplexer.</name>
+    <x>24</x>
+    <y>490</y>
+    <width>910</width>
+    <height>22</height>
+    <text>Selections switch immediately. Off disconnects all inputs on the selected multiplexer.</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
   </widget>
 </display>

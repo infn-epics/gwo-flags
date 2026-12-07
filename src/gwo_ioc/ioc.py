@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import signal
 import threading
+import time
 
 import numpy as np
 import yaml
@@ -43,7 +44,9 @@ class DeviceIOC(TaskBase):
         pass
 
     def execute(self) -> None:
-        """Called every ``interval``: Python logic over ``self.link_values`` and ``self.get_pv()``."""
+        """Publish readback age even when a failed driver has stopped updating values."""
+        timestamp = float(self.link_values.get("LastPoll", 0) or 0)
+        self.pvs["DataAge"].set(max(0.0, time.time()-timestamp) if timestamp else -1.0)
 
     def cleanup(self) -> None:
         pass
@@ -57,6 +60,8 @@ class DeviceIOC(TaskBase):
         from softioc import builder
 
         super().build_pvs()   # leaves the builder on this device's prefix
+        self.pvs["DataAge"] = builder.aIn("DataAge", initial_value=-1.0, EGU="s", PREC=1,
+                                         HIGH=max(3*self.device.poll_period, 3*self.device.timeout), HSV="MINOR")
         self.pvs["Connected"] = builder.boolIn("Connected", initial_value=0, ZNAM="Disconnected",
                                                ONAM="Connected", ZSV="MAJOR")
         self.pvs["LastError"] = builder.stringIn("LastError", initial_value="")
@@ -65,8 +70,18 @@ class DeviceIOC(TaskBase):
 
     def on_driver_connection(self, connected: bool) -> None:
         self.pvs["Connected"].set(int(connected))
+        if not connected:
+            for name in ("CanWrite", "Busy", "DataValid"):
+                self.pvs[name].set(0)
+                self.link_values[name] = 0
+            for selector in ("SLM", "Monitor", "Trigger"):
+                for suffix, value in (("Readback", 0), ("State", 0), ("Channel", -1), ("Mismatch", 0)):
+                    self.pvs[selector+suffix].set(value)
+                    self.link_values[selector+suffix] = value
 
     def on_driver_error(self, message: str) -> None:
+        self.pvs["CanWrite"].set(0)
+        self.link_values["CanWrite"] = 0
         self.pvs["LastError"].set(message[:MAX_STRING])
         self.pvs["LastErrorLong"].set(padded_chars(message))
 
