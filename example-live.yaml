@@ -1,4 +1,4 @@
-# Fill routing using the measured wiring map; empty routing sends no commands.
+# Routing recovered from DEVIL661.DBSta. Read-only example; Moxa serial settings: 2400 7N1.
 devtype: gwo
 iocname: gwo
 iocprefix: DAFNE:DIAG
@@ -7,6 +7,24 @@ enable_writes: false
 server: 192.168.190.51
 port: 4001
 poll_period: 0.5
+character_delay: 0.05
 devices:
 - name: GWO
-routing: {}
+routing:
+  SLM:
+    address: 24
+    channels:
+    - 1
+    - 2
+  Monitor:
+    address: 10
+    channels:
+    - 1
+    - 2
+    - 3
+    - 4
+  Trigger:
+    address: 14
+    channels:
+    - 1
+    - 2

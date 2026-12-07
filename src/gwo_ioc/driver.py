@@ -7,7 +7,7 @@ import time
 from . import protocol
 
 CHOICES = {'SLM': ('Off', 'Electrons', 'Positrons'),
-           'Monitor': ('Off', 'Linac', 'Acc. Inj', 'Acc. Ext'),
+           'Monitor': ('Off', 'Linac', 'Acc. Inj', 'Acc. Ext', 'SLM'),
            'Trigger': ('Off', 'Injection', 'Extraction')}
 STATES = ('Unknown', 'Off', 'Selected', 'Switching', 'Mismatch', 'Unmapped')
 

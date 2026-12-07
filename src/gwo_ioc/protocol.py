@@ -3,7 +3,7 @@
 Read: R + 2 uppercase hex address characters + CR.
 Reply: R + matching address + C0/C1/C2/C4/C8/D0/E0 + CR.
 Write: W + 2 uppercase hex address characters + 2 channel digits + CR.
-Write reply: exact command echo. Only a subsequent read confirms relay state.
+Write reply: matching address/channel echo; channel may omit its leading zero. Only a subsequent read confirms relay state.
 """
 import re
 
@@ -39,6 +39,8 @@ def readback(frame, address):
 
 
 def acknowledgement(frame, address, channel):
-    expected = select(address, channel)
-    if frame != expected:
-        raise ValueError(f'Invalid GWO write echo {frame!r}; expected {expected!r}')
+    expected = select(address, channel)  # validates address and requested channel
+    if (not re.fullmatch(rb'W[0-9A-Fa-f]{2}[0-9]{1,2}\r', frame)
+            or int(frame[1:3], 16) != address
+            or int(frame[3:-1]) != channel):
+        raise ValueError(f'Invalid GWO write echo {frame!r}; expected address/channel of {expected!r}')

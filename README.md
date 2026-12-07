@@ -32,7 +32,7 @@ representation in hexadecimal).
 | Read channel | `R` + two hexadecimal address characters + CR | `R11\r` |
 | Read reply | `R` + matching address + two-character status code + CR | `R11C4\r` = channel 3 |
 | Select channel | `W` + address + two channel digits + CR | `W1103\r` |
-| Write acknowledgement | Exact echo of the write frame | `W1103\r` |
+| Write acknowledgement | Matching address/channel; leading channel zero may be omitted | `W1103\r` |
 | Open all inputs | Select channel 0 | `W1100\r` |
 
 The seven status codes `C0 C1 C2 C4 C8 D0 E0` decode to channels 0–6.
@@ -48,32 +48,44 @@ stream; commands are never resent automatically.
 
 ## Site wiring and commissioning
 
-`192.168.190.51:4001` accepted TCP connections. Read-only candidate queries
-`R01\r` and `R11\r` returned exact command echoes only, including after waiting
-for a second frame. Those responses do not prove that a GWO slave answered.
-No hardware W switching command has been tested. The installed slave addresses,
-physical channels, Moxa serial settings and valid status replies still require
-onsite confirmation. The LINAC IOC entry remains disabled, with writes off.
+`DEVIL661.DBSta` supplies the live mapping. Its DI32 addresses are decimal:
 
-Live configuration requires only endpoint and wiring data, not a protocol file:
+| Selector | Element | Address decimal / hex | Physical channel assignments |
+| --- | --- | --- | --- |
+| SLM | GWO19003 | 24 / 18 | 1 Electrons (SLMA4001), 2 Positrons (SLMA3001) |
+| Monitor | GWO42001 | 10 / 0A | 1 Linac, 2 Acc. Inj, 3 Acc. Ext, 4 SLM |
+| Trigger | GWO42002 | 14 / 0E | 1 Injection (VINT*001), 2 Extraction (VEXT*001) |
+
+The LabVIEW panel's control labels and ordering confirm those selections.
+The static database specifies **2400 baud, 7 data bits, no parity, 1 stop bit**.
+The DB record header is GWO42002 but its embedded name is GW842002; the wire
+address is unambiguously decimal 14. The dynamic DB is an initial-value file,
+not a live hardware status source.
+
+Read-only queries on 7 December 2026 returned `R18C0\r`, `R0AC0\r`,
+and `R0EC0\r`. All three slaves therefore answered with all inputs open.
+For each slave, a fresh Off readback was followed by an idempotent W...00 command,
+its matching address/channel acknowledgement and another channel-0 readback. The tested frames
+were `W1800\r`, `W0A00\r`, `W0E00\r`. No nonzero hardware channel was selected.
+
+`example-live.yaml` and `routing.example.yaml` now contain this actual database
+mapping rather than placeholder addresses. The live example stays read-only.
+The LINAC deployment entry enables operator control but requires manual ArgoCD
+sync (`autosync: false`); no cluster sync was performed by this change.
 
 ```yaml
-simulate: false
-server: 192.168.190.51
-port: 4001
-enable_writes: false
 routing:
-  # EXAMPLE ONLY: replace all three addresses and channel assignments.
-  SLM: {address: 0x11, channels: [1, 2]}       # Electrons, Positrons
-  Monitor: {address: 0x12, channels: [1, 2, 3]} # Linac, Acc. Inj, Acc. Ext
-  Trigger: {address: 0x13, channels: [1, 2]}   # Injection, Extraction
+  SLM: {address: 24, channels: [1, 2]}
+  Monitor: {address: 10, channels: [1, 2, 3, 4]}
+  Trigger: {address: 14, channels: [1, 2]}
 ```
 
-Each selector needs its own slave address, 1–255, and a distinct channel number
-1–6 per label. Off always maps to 0. Missing live routing fails before opening
-the socket. The example addresses above are not recovered LINAC addresses.
-See `routing.example.yaml`; `example-live.yaml` deliberately has empty routing.
-Start read-only, verify all actual selections, then enable writes in configuration.
+Off is implicit channel 0. Selecting SLM on the Monitor connects the output of
+the SLM multiplexer to the analyzer; the separate SLM selector chooses its source.
+Serial port settings belong to the Moxa. The IOC does not change them.
+For this bus, set `character_delay: 0.05`: at 10 ms the Monitor sometimes
+returned shortened or error acknowledgements; at 50 ms all three Off checks
+returned the complete expected acknowledgement and channel-0 status.
 
 ## Operator interface and PVs
 
@@ -95,7 +107,7 @@ PV prefix: `$(P):$(R):` (LINAC uses `LINAC:DIAG:GWO:`).
   disconnection; -1 before first data. `LastPoll` is Unix time; `Updates` counts polls.
 
 On first acquisition the requested selections adopt actual hardware state without
-sending writes. A W echo is only an acknowledgement: the IOC reports Switching
+sending writes. A matching W echo is only an acknowledgement: the IOC reports Switching
 until a subsequent R status confirms the channel, or reports a readback timeout.
 After disconnection readbacks become Unknown and controls are disabled. Reconnection
 never replays a switch. Steady readbacks do not establish device acquisition freshness.
@@ -104,7 +116,7 @@ never replays a switch. Steady readbacks do not establish device acquisition fre
 
 The package registers devtype `gwo`. Use `start: pyioc-run`, CA and PVA,
 and a `devices:` list for the epik8s launcher. Image:
-`ghcr.io/infn-epics/gwo-flags:0.2.1`. Version tags trigger tests, Docker build
+`ghcr.io/infn-epics/gwo-flags:0.2.2`. Version tags trigger tests, Docker build
 and GHCR publication in `.github/workflows/ci.yml`.
 
 ```sh

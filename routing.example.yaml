@@ -1,7 +1,20 @@
-# Demonstration wiring only. These are NOT verified LINAC slave addresses/channels.
-# Off is implicit channel 0. Addresses are integers (YAML 0x11 is decimal 17).
-# Channel order follows the labels in each comment.
+# Verified database routing from DEVIL661.DBSta (DI32 addresses are decimal).
+# GWO19003 / GWO42001 / GWO42002 respectively; Off is implicit channel 0.
 routing:
-  SLM: {address: 0x11, channels: [1, 2]}       # Electrons, Positrons
-  Monitor: {address: 0x12, channels: [1, 2, 3]} # Linac, Acc. Inj, Acc. Ext
-  Trigger: {address: 0x13, channels: [1, 2]}   # Injection, Extraction
+  SLM:
+    address: 24
+    channels:
+    - 1
+    - 2
+  Monitor:
+    address: 10
+    channels:
+    - 1
+    - 2
+    - 3
+    - 4
+  Trigger:
+    address: 14
+    channels:
+    - 1
+    - 2

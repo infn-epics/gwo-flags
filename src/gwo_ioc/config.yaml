@@ -21,6 +21,7 @@ arguments:
       - Linac
       - Acc. Inj
       - Acc. Ext
+      - SLM
       value: 0
     Trigger:
       type: enum
@@ -54,6 +55,7 @@ arguments:
       - Linac
       - Acc. Inj
       - Acc. Ext
+      - SLM
       value: 0
     MonitorChannel:
       type: int

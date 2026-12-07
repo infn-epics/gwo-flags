@@ -21,6 +21,9 @@ def test_frames_and_all_status_codes():
     assert protocol.query(0xAB)==b'RAB\r'
     assert protocol.select(0xAB,6)==b'WAB06\r'
     assert protocol.select(1,0)==b'W0100\r'
+    protocol.acknowledgement(b'W0A0\r',10,0)
+    protocol.acknowledgement(b'W0A00\r',10,0)
+    protocol.acknowledgement(b'Wab6\r',0xAB,6)
     for code,channel in protocol.STATUS_CHANNEL.items():
         assert protocol.readback(f'RAB{code:02X}\r'.encode(),0xAB)==channel
     for frame in [b'RAB\r',b'RABC3\r',b'RACC1\r',b'RABC1',b'WAB01\r',b'C1\r']:

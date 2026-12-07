@@ -91,7 +91,7 @@ def ioc(tmp_path_factory):
     config["devices"].append(dict(name="LIVE", simulate=False, server="127.0.0.1", port=bus_port,
         enable_writes=True, character_delay=0, timeout=0.2, poll_period=0.1,
         routing={n: dict(address=i, channels=list(range(1, count+1)))
-                 for i,(n,count) in enumerate((("SLM",2),("Monitor",3),("Trigger",2)),1)}))
+                 for i,(n,count) in enumerate((("SLM",2),("Monitor",4),("Trigger",2)),1)}))
     local = tmp_path_factory.mktemp("ioc") / "config.yaml"; local.write_text(yaml.safe_dump(config))
     proc = subprocess.Popen([sys.executable, "-m", "epik8s_pyioc.runner", str(local), "--spec", str(EXAMPLE.parent / "src/gwo_ioc/pyioc.yaml")], env=_server_env(PORT, PYTHONPATH=str(EXAMPLE.parent / "src")))
     try:
