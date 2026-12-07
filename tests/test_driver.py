@@ -5,12 +5,12 @@ import threading
 import time
 
 import pytest
-from gwo_ioc.driver import GWODriver, SocketTransport, VisaTransport, load_profile
+from gwo_ioc.driver import GWODriver, SocketTransport, load_profile
 
 
 def device(**kw):
     d=dict(simulate=True,enable_writes=False,profile='',timeout=0.2,command_timeout=0.2,
-           transport='socket',server='127.0.0.1',port=4001,visa_resource='',visa_backend='@py')
+           transport='socket',server='127.0.0.1',port=4001)
     return SimpleNamespace(**(d|kw))
 
 
@@ -96,16 +96,8 @@ def test_partial_tcp_reply():
     transport.close(); thread.join(timeout=2)
 
 
-def test_visa_resource(monkeypatch):
-    import sys
-    class Instrument:
-        def close(self): pass
-    inst=Instrument()
-    class RM:
-        def __init__(self,backend): assert backend=='@py'
-        def open_resource(self,res):
-            assert res=='TCPIP::192.168.190.51::4001::SOCKET'; return inst
-        def close(self): pass
-    monkeypatch.setitem(sys.modules,'pyvisa',SimpleNamespace(ResourceManager=RM))
-    t=VisaTransport('TCPIP::192.168.190.51::4001::SOCKET',2,'\r'); t.connect()
-    assert inst.timeout==2000; assert inst.read_termination=='\r'; t.close()
+def test_live_uses_tcp_socket(profile):
+    d=GWODriver(device(simulate=False,profile=profile,server='192.168.190.51'))
+    assert isinstance(d.transport, SocketTransport)
+    assert (d.transport.host,d.transport.port)==('192.168.190.51',4001)
+    assert d.transport.sock is None  # construction never connects or sends a command

@@ -11,10 +11,9 @@ It supplied no unsolicited data. No hardware commands were sent.
 
 **The simulator works; live switching is not commissioned.** The supplied GWO
 LabVIEW files are console and type-definition VIs: the main console reads
-Memcached and calls `sendCommandCombo.vi`. Its physical serial/VISA driver is
+Memcached and calls `sendCommandCombo.vi`. Its physical serial driver is
 not included, including in the bundled Solaris source archive's GWO directory.
-VISA defines transport operations, not the multiplexer command syntax.
-The multiplexer model/manual or the original VISA read/write VI is needed to
+The multiplexer model/manual or the original serial read/write VI is needed to
 complete `profile.template.json`: read query, set command, reply grammar,
 termination, device addressing, acknowledgements, and physical channel mapping.
 The template deliberately fails validation. Its channel numbers are examples,
@@ -71,20 +70,19 @@ A disconnected record can retain its previous readback: always check Connected
 and EPICS alarm quality. Identical readbacks cannot establish serial device
 acquisition freshness.
 
-## Moxa and VISA
+## Direct TCP communication through Moxa
 
-`example-live.yaml` selects the supplied Moxa address, `transport: visa`, with
-`simulate: false` and `enable_writes: false`. The default VISA resource is:
+`example-live.yaml` selects `192.168.190.51:4001`, `transport: socket`,
+`simulate: false` and `enable_writes: false`. The IOC uses Python's standard
+TCP socket library directly:
 
 ```
-TCPIP::192.168.190.51::4001::SOCKET
+IOC -> TCP 192.168.190.51:4001 -> Moxa serial port -> multiplexer
 ```
 
-The default `visa_backend: '@py'` uses PyVISA-py without NI-VISA. Set
-`visa_backend: ''` to use an installed system VISA implementation; or select
-`transport: socket` for an equivalent plain TCP transport. Baud rate, parity,
-stop bits and serial electrical mode belong to the Moxa serial-port configuration.
-They are not configured through a TCPIP SOCKET VISA resource.
+Baud rate, parity, stop bits and serial electrical mode belong to the Moxa
+serial-port configuration. The IOC sends the multiplexer commands over this
+TCP connection and reads the serial replies forwarded by Moxa.
 
 Copy `profile.template.json` to the configured path, replace all placeholders
 and sample channel numbers using verified hardware documentation, and set
@@ -127,7 +125,7 @@ python3 opi/make_bob.py
 ```
 
 Tests cover enum selections, read-only refusal, verified-profile gating,
-confirmation, mismatch/timeout, malformed replies, VISA resource configuration,
+confirmation, mismatch/timeout, malformed replies, direct TCP transport selection,
 fragmented TCP replies, and an IOC process serving real CA PVs on localhost.
 The Phoebus file is generated XML; PV references are checked against the IOC
 configuration. Hardware protocol behavior and the rendered Phoebus display have

@@ -74,14 +74,6 @@ devices:
     transport:
       type: enum
       choices:
-      - visa
       - socket
-      default: visa
-    visa_resource:
-      type: string
-      default: ''
-      description: Defaults to TCPIP::<server>::<port>::SOCKET
-    visa_backend:
-      type: string
-      default: '@py'
-      description: '@py for PyVISA-py; empty for system NI-VISA'
+      default: socket
+      description: Direct TCP socket to the Moxa serial server

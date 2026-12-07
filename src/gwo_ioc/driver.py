@@ -1,4 +1,4 @@
-"""Direct Moxa/VISA driver. Hardware command grammar lives in a verified JSON profile.
+"""Direct Moxa TCP socket driver. Hardware command grammar lives in a verified JSON profile.
 
 No DCS event bus, Memcached, or command strings are exposed to the OPI.
 All operations run serially in iocmng's device driver thread.
@@ -77,41 +77,6 @@ class SocketTransport:
         return result.decode('ascii')
 
 
-class VisaTransport:
-    """TCPIP SOCKET VISA resource; Moxa owns baud rate/parity/stop-bit settings."""
-    def __init__(self, resource, timeout, termination, backend='@py'):
-        self.resource, self.timeout = resource, timeout
-        self.termination, self.backend = termination, backend
-        self.rm = self.instrument = None
-
-    def connect(self):
-        import pyvisa
-        try:
-            self.rm = pyvisa.ResourceManager(self.backend)
-            self.instrument = self.rm.open_resource(self.resource)
-            self.instrument.timeout = int(self.timeout * 1000)
-            self.instrument.read_termination = self.termination
-            self.instrument.write_termination = self.termination
-        except Exception:
-            self.close()
-            raise
-
-    def close(self):
-        try:
-            if self.instrument:
-                self.instrument.close()
-        finally:
-            if self.rm:
-                self.rm.close()
-            self.instrument = self.rm = None
-
-    def write(self, text):
-        self.instrument.write(text)
-
-    def readline(self):
-        return self.instrument.read()
-
-
 class GWODriver:
     def __init__(self, device, transport=None):
         self.device = device
@@ -124,11 +89,7 @@ class GWODriver:
         self.profile = None if self.simulated else load_profile(device.profile)
         self.transport = transport
         if not self.simulated and transport is None:
-            if device.transport == 'visa':
-                resource = device.visa_resource or f'TCPIP::{device.server}::{device.port}::SOCKET'
-                self.transport = VisaTransport(resource, device.timeout, self.profile['termination'], device.visa_backend)
-            else:
-                self.transport = SocketTransport(device.server, device.port, device.timeout, self.profile['termination'])
+            self.transport = SocketTransport(device.server, device.port, device.timeout, self.profile['termination'])
         self.pending = None
         self.deadline = 0.0
 

@@ -12,8 +12,6 @@ dependencies = [
   "epik8s-pyioc @ https://github.com/infn-epics/epik8s-pyioc/archive/refs/tags/v0.3.0.tar.gz",
   "iocmng>=2.8.1",
   "numpy>=1.24",
-  "pyvisa>=1.14",
-  "pyvisa-py>=0.7",
 ]
 
 [project.optional-dependencies]

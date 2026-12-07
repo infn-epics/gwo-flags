@@ -9,4 +9,4 @@ profile: /nfs/config/gwo/profile.json
 poll_period: 0.5
 devices:
 - name: GWO
-transport: visa
+transport: socket
