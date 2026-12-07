@@ -103,8 +103,8 @@ reconnect. The IOC serializes all access to this Moxa connection.
 
 ## epik8s deployment
 
-Build and publish the image before deploying; no image was published as part of
-this work:
+The `v0.1.0` release publishes `ghcr.io/infn-epics/gwo-flags:0.1.0` (Linux amd64).
+Anonymous GHCR manifest access has been verified. Rebuild future releases with:
 
 ```sh
 docker build -t ghcr.io/infn-epics/gwo-flags:0.1.0 .
