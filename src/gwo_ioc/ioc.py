@@ -59,7 +59,15 @@ class DeviceIOC(TaskBase):
     def build_pvs(self) -> None:
         from softioc import builder
 
-        super().build_pvs()   # leaves the builder on this device's prefix
+        # A camera command must run even when its requested value is unchanged:
+        # manual mux controls may have changed the physical path in the meantime.
+        camera = self.plugin_spec.inputs.pop("Camera")
+        try:
+            super().build_pvs()   # leaves the builder on this device's prefix
+        finally:
+            self.plugin_spec.inputs["Camera"] = camera
+        self.pvs["Camera"] = builder.mbbOut("Camera", *camera.choices, initial_value=0,
+            on_update=self._make_driver_put("Camera", camera), always_update=True)
         self.pvs["DataAge"] = builder.aIn("DataAge", initial_value=-1.0, EGU="s", PREC=1,
                                          HIGH=max(3*self.device.poll_period, 3*self.device.timeout), HSV="MINOR")
         self.pvs["Connected"] = builder.boolIn("Connected", initial_value=0, ZNAM="Disconnected",
@@ -71,9 +79,11 @@ class DeviceIOC(TaskBase):
     def on_driver_connection(self, connected: bool) -> None:
         self.pvs["Connected"].set(int(connected))
         if not connected:
-            for name in ("CanWrite", "Busy", "DataValid"):
+            for name in ("CanWrite", "Busy", "DataValid", "CameraCanWrite", "CameraReadback", "CameraState"):
                 self.pvs[name].set(0)
                 self.link_values[name] = 0
+            self.pvs["CameraRoute"].set("Readback unavailable")
+            self.link_values["CameraRoute"] = "Readback unavailable"
             for selector in ("SLM", "Monitor", "Trigger"):
                 for suffix, value in (("Readback", 0), ("State", 0), ("Channel", -1), ("Mismatch", 0)):
                     self.pvs[selector+suffix].set(value)
@@ -82,6 +92,8 @@ class DeviceIOC(TaskBase):
     def on_driver_error(self, message: str) -> None:
         self.pvs["CanWrite"].set(0)
         self.link_values["CanWrite"] = 0
+        self.pvs["CameraCanWrite"].set(0)
+        self.link_values["CameraCanWrite"] = 0
         self.pvs["LastError"].set(message[:MAX_STRING])
         self.pvs["LastErrorLong"].set(padded_chars(message))
 

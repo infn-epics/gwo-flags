@@ -1,5 +1,3 @@
-# Verified database routing from DEVIL661.DBSta (DI32 addresses are decimal).
-# GWO19003 / GWO42001 / GWO42002 respectively; Off is implicit channel 0.
 routing:
   SLM:
     address: 24
@@ -18,3 +16,7 @@ routing:
     channels:
     - 1
     - 2
+ptli_muxes:
+  tt: 4
+  tr: 15
+  area: 5

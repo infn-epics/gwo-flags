@@ -65,6 +65,28 @@ def screen():
     label('Error',24,444,100,size=12,bold=True,fg=MUTED)
     error=update('LastErrorLong',140,435,795,42,size=12,fg=RED);prop(error,'format',6)
     label('Selections switch immediately. Off disconnects all inputs on the selected multiplexer.',24,490,910,22,size=12,fg=MUTED)
+    # Add a dedicated route selector; keep the individual mux controls below.
+    root.find('height').text='651'
+    for w in root.findall('widget'):
+        y=w.find('y')
+        if y is not None and int(y.text)>=119:y.text=str(int(y.text)+125)
+    widget('rectangle','pTLiCard',20,119,920,104,bg=WHITE)
+    label('pTLi video',35,131,180,28,bold=True,size=17)
+    label('4 flags - video only',35,164,180,22,size=11,fg=MUTED)
+    combo=widget('combo','Camera',230,135,215,36,pv='Camera',bg=WHITE,size=15)
+    prop(combo,'items_from_pv','true');prop(combo,'enabled','false')
+    prop(combo,'tooltip','Route the selected flag camera through all three muxes to SPIRICON. Does not move the flag. Off disconnects only the analyzer.')
+    rule=E.SubElement(E.SubElement(combo,'rules'),'rule',name='Camera routing available',prop_id='enabled',out_exp='false')
+    for expression,value in [('pv0 == 1','true'),('pv0 != 1','false')]:
+        prop(E.SubElement(rule,'exp',bool_exp=expression),'value',value)
+    prop(rule,'pv_name',PV+'CameraCanWrite')
+    update('CameraReadback',470,135,220,36,size=17,bold=True)
+    state=update('CameraState',720,135,200,30,size=14,bold=True)
+    rule=E.SubElement(E.SubElement(state,'rules'),'rule',name='Camera state color',prop_id='foreground_color',out_exp='false')
+    for expression,rgb in [('pv0 < 2',MUTED),('pv0 == 2',GREEN),('pv0 == 3',AMBER),('pv0 == 4',RED),('pv0 == 5',MUTED)]:
+        color(E.SubElement(rule,'exp',bool_exp=expression),'value',rgb)
+    label('Route',230,185,55,22,size=11,fg=MUTED)
+    update('CameraRoute',290,181,630,28,size=12,fg=MUTED)
     E.indent(root)
     return E.tostring(root,encoding='unicode',xml_declaration=True)+'\n'
 

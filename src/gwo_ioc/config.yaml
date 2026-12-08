@@ -32,6 +32,17 @@ arguments:
       - Injection
       - Extraction
       value: 0
+    Camera:
+      type: enum
+      source: driver
+      access: rw
+      choices:
+      - 'Off'
+      - FL2TT002
+      - FL2TT001
+      - FL2TR001
+      - FL2TR002
+      value: 0
   outputs:
     SLMReadback:
       type: enum
@@ -178,3 +189,37 @@ arguments:
       type: bool
       source: driver
       value: 0
+    CameraReadback:
+      type: enum
+      source: driver
+      choices:
+      - Unknown
+      - 'Off'
+      - FL2TT002
+      - FL2TT001
+      - FL2TR001
+      - FL2TR002
+      value: 0
+    CameraState:
+      type: enum
+      source: driver
+      choices:
+      - Unknown
+      - 'Off'
+      - Selected
+      - Switching
+      - Mismatch
+      - Not routed
+      value: 0
+    CameraAvailable:
+      type: bool
+      source: driver
+      value: 0
+    CameraCanWrite:
+      type: bool
+      source: driver
+      value: 0
+    CameraRoute:
+      type: string
+      source: driver
+      value: ''

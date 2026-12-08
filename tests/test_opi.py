@@ -13,4 +13,4 @@ def test_opi_pvs_match_config():
         assert pv.text.startswith('$(P):$(R):')
         assert pv.text.removeprefix('$(P):$(R):') in names
     assert {w.findtext('pv_name') for w in display.findall('.//widget') if w.get('type')=='combo'} == {
-        '$(P):$(R):'+n for n in ('SLM','Monitor','Trigger')}
+        '$(P):$(R):'+n for n in ('SLM','Monitor','Trigger','Camera')}

@@ -146,3 +146,19 @@ def test_disconnect_invalidates_and_reconnect_republishes_same_readback(ioc):
     assert _wait(lambda: live_get('SLMReadback') == 3)  # same value as before the outage
     assert _wait(lambda: live_get('CanWrite') == 1)
     assert ioc['writes'] == [b'W0102\r']  # no replay on reconnect
+
+
+def test_ptli_camera_over_ca():
+    assert _wait(lambda: get('CameraAvailable') == 1)
+    put('Camera',0)
+    assert _wait(lambda: get('CameraReadback') == 1)
+    for index in range(1,5):
+        put('Camera', index)
+        assert _wait(lambda: get('CameraReadback') == index+1)
+        assert get('MonitorReadback') == 4  # Acc. Ext
+        assert get('CameraState') == 2
+    put('Monitor',1)  # manual change to Linac invalidates the complete pTLi route
+    assert _wait(lambda: get('CameraReadback') == 0)
+    put('Camera',0)
+    assert _wait(lambda: get('CameraReadback') == 1)
+    assert get('MonitorReadback') == 1  # analyzer Off
