@@ -4,6 +4,10 @@ Investigation date: 8 December 2026. This describes the legacy system recovered
 from the supplied sources. The current GWO IOC implements video mux routing;
 it does not implement these VME operations.
 
+> **Update, 8 December 2026.** The implementation VIs described below as missing
+> are on dafnenfs, under `/u2/dcs/source_linux`. Section 9 has what they do and
+> replaces the open points of sections 2, 3, 5 and 6.
+
 ## 1. Three paths in the same LabVIEW application
 
 `Flags.vi` presents motion, lamps and camera selection together. The underlying
@@ -295,3 +299,29 @@ SHA-256 of the database inputs used for this report:
 
 - `DEVIL661.DBSta`: `9da79fbda194479e2dc6ba018d29243aca1106bbf3e6593895e93cf1b82fc128`
 - `DEVIL661.DBDyn`: `3d21f034cb2b70ceb70ee6e6387c820958265d20b8d7053da760756494d3b97f`
+
+## 9. Recovered controller implementation
+
+Sources, on dafnenfs (192.168.192.248): `/u2/dcs/source_linux/0_classes/FL1/`
+(`cmd`, `ctrl`, `initHW`, `database`) and `/u2/dcs/source_linux/3_hell/drivers/OR/`.
+The compiled x86 code of the VIs was disassembled; nothing was run on hardware.
+
+- **Board**: OR VMIO12 carrier, four Z8536 CIO chips, with VMIO16 (input) and
+  VMIO17 (output) modules. A16, byte access. CIO *n* is at offset `0x40 * n`:
+  port A `0x21`, port B `0x11`, port C `0x01`, control `0x31`.
+- **Address**: the A16 base is the low 16 bits of the database address, so
+  `0xE3FF1E00` is `0x1E00` (inferred from the 64 kB short space mapping).
+- **Port and channel**: database port *p* is port A (even) or B (odd) of CIO
+  *p*/2, the channel is the bit. An `initHWFL1` comment gives six flags per carrier.
+- **MOVE**: set the bit of one solenoid, wait 500 ms, clear it. It is a pulse,
+  not a level. Done when the switch of the target is on and the other is off.
+- **LAMP**: one bit, left set (from the calls in the VI, not disassembled in detail).
+- **Setup**: CIO reset, polarity and direction of each port, then enable
+  (register 1 = `0x94`).
+
+Not verified: port polarity (`0xFF`, inverting, inferred from the only constant in
+`initHWFL1`), the address modifier of the legacy window, the unit and the
+enforcement of `maxCmdExeTime` (2000, taken as ms), any interlock outside these VIs.
+
+The EPICS replacement, a `VMIO12` driver in an RTEMS IOC that runs on dante063 in
+place of Linux and DEVIL661, is in preparation: not published, not tried on hardware.

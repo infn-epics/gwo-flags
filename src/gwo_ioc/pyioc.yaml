@@ -3,7 +3,7 @@ name: gwo
 description: GWO diagnostic signal multiplexer control
 devgroup: diag
 image: ghcr.io/infn-epics/gwo-flags
-version: 0.3.0
+version: 0.4.0
 entrypoint: gwo_ioc.ioc:run
 protocols:
 - ca
@@ -84,4 +84,6 @@ devices:
       type: map
       default: {}
       description: 'Enable pTLi camera routes: tt, tr and area mux slave addresses.
-        Final mux is Monitor/Acc. Ext. Empty disables pTLi on live devices.'
+        Final mux is Monitor/Acc. Ext. inj_tt, inj_tr and inj_area also switch the
+        second camera of each flag (INJ ACC monitor). Empty disables pTLi on live
+        devices.'

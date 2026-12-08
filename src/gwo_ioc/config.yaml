@@ -42,6 +42,7 @@ arguments:
       - FL2TT001
       - FL2TR001
       - FL2TR002
+      - FL2A2001
       value: 0
   outputs:
     SLMReadback:
@@ -199,6 +200,7 @@ arguments:
       - FL2TT001
       - FL2TR001
       - FL2TR002
+      - FL2A2001
       value: 0
     CameraState:
       type: enum

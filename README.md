@@ -125,7 +125,7 @@ never replays a switch. Steady readbacks do not establish device acquisition fre
 
 The package registers devtype `gwo`. Use `start: pyioc-run`, CA and PVA,
 and a `devices:` list for the epik8s launcher. Image:
-`ghcr.io/infn-epics/gwo-flags:0.3.0`. Version tags trigger tests, Docker build
+`ghcr.io/infn-epics/gwo-flags:0.4.0`. Version tags trigger tests, Docker build
 and GHCR publication in `.github/workflows/ci.yml`.
 
 ```sh
@@ -141,7 +141,7 @@ Version 0.2 changes selection enum indices by inserting Off at index 0 and
 replaces the old generic JSON profile with the `routing` map.
 
 
-## pTLi: four flag-camera video routes
+## pTLi: flag-camera video routes
 
 The pTLi selector routes video to SPIRICON and does not insert/retract a flag,
 operate lamps or access VME registers. Names and connections come from
@@ -153,12 +153,26 @@ DEVIL661.DBSta; the multi-stage topology is also shown in CD-15 Table 1.
 | FL2TT001 | GWO18002: address 4 / 1 | GWO19002: address 5 / 4 | GWO42001: address 10 / 3 |
 | FL2TR001 | GWO15002: address 15 / 3 | GWO19002: address 5 / 3 | GWO42001: address 10 / 3 |
 | FL2TR002 | GWO15002: address 15 / 4 | GWO19002: address 5 / 3 | GWO42001: address 10 / 3 |
+| FL2A2001 | GWO15002: address 15 / 6 | GWO19002: address 5 / 3 | GWO42001: address 10 / 3 |
 
 Enable these paths on a live device with:
 
 ```yaml
-ptli_muxes: {tt: 4, tr: 15, area: 5}
+ptli_muxes: {tt: 4, tr: 15, area: 5, inj_tt: 13, inj_tr: 9, inj_area: 20}
 ```
+
+Each flag has two cameras on separate mux trees (CD-15 Table 1). The table above
+is the V22 camera, seen on the EXT ACC monitor and SPIRICON. The `inj_*` muxes
+switch the V12 camera too, seen on the INJ ACC monitor. Without them that monitor
+keeps its last camera whatever is selected. They are optional, all three or none.
+
+| Camera | INJ leaf mux / channel | INJ area mux / channel |
+| --- | --- | --- |
+| FL2TT002 | GWO18001: address 13 / 4 | GWO19001: address 20 / 1 |
+| FL2TT001 | GWO18001: address 13 / 5 | GWO19001: address 20 / 1 |
+| FL2TR001 | GWO15001: address 9 / 3 | GWO19001: address 20 / 2 |
+| FL2TR002 | GWO15001: address 9 / 4 | GWO19001: address 20 / 2 |
+| FL2A2001 | GWO15001: address 9 / 6 | GWO19001: address 20 / 2 |
 
 The final mux uses the existing Monitor address and its configured Acc. Ext
 channel. Empty `ptli_muxes` disables this feature on live devices, preserving
@@ -166,15 +180,16 @@ the original three-selector operation. The simulator includes it by default.
 Read-only hardware verification on 8 December 2026 confirmed valid responses
 from all six muxes through Moxa 192.168.190.51:4001 with 50 ms character pacing.
 The upstream muxes (4, 15, 5) reported Off; the final mux (10) reported channel 2.
-No physical pTLi route was changed; end-to-end video switching remains unverified.
+Later that day all five selections were switched on both trees and confirmed by
+readback. The pictures on the monitors were not checked by the test.
 
-`Camera` is an enum: Off, FL2TT002, FL2TT001, FL2TR001, FL2TR002.
+`Camera` is an enum: Off, FL2TT002, FL2TT001, FL2TR001, FL2TR002, FL2A2001.
 `CameraReadback` adds Unknown first. `CameraState`, `CameraRoute`,
 `CameraAvailable` and `CameraCanWrite` report actual routing and availability.
 The OPI labels this control pTLi video and retains the individual selectors below.
 
-A camera selection writes leaf, area and final muxes in order, skipping stages
-already correct, and confirms only when fresh R readbacks match all three.
+A camera selection writes leaf, area and final muxes in order, then the INJ muxes, skipping stages
+already correct, and confirms only when fresh R readbacks match all of them.
 The Monitor setting is kept consistent with Acc. Ext. Partial failures are
 reported without retry or rollback. Startup/reconnection never writes a route.
 Manual changes to Monitor can invalidate a previously selected pTLi path; the

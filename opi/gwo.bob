@@ -2,7 +2,7 @@
 <display version="2.0.0">
   <name>GWO signal routing</name>
   <width>960</width>
-  <height>651</height>
+  <height>571</height>
   <background_color>
     <color red="237" green="242" blue="247" />
   </background_color>
@@ -606,193 +606,10 @@
     </font>
     <vertical_alignment>1</vertical_alignment>
   </widget>
-  <widget type="rectangle" version="2.0.0">
-    <name>TriggerCard</name>
-    <x>20</x>
-    <y>435</y>
-    <width>920</width>
-    <height>70</height>
-    <background_color>
-      <color red="255" green="255" blue="255" />
-    </background_color>
-    <transparent>false</transparent>
-    <foreground_color>
-      <color red="32" green="48" blue="66" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="14.0" style="REGULAR" />
-    </font>
-  </widget>
-  <widget type="label" version="2.0.0">
-    <name>Trigger</name>
-    <x>35</x>
-    <y>444</y>
-    <width>180</width>
-    <height>28</height>
-    <text>Trigger</text>
-    <foreground_color>
-      <color red="32" green="48" blue="66" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="16.0" style="BOLD" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-  </widget>
-  <widget type="label" version="2.0.0">
-    <name>Address</name>
-    <x>35</x>
-    <y>476</y>
-    <width>70</width>
-    <height>20</height>
-    <text>Address</text>
-    <foreground_color>
-      <color red="91" green="108" blue="124" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="11.0" style="REGULAR" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-  </widget>
-  <widget type="textupdate" version="2.0.0">
-    <name>TriggerAddress</name>
-    <x>105</x>
-    <y>474</y>
-    <width>65</width>
-    <height>22</height>
-    <pv_name>$(P):$(R):TriggerAddress</pv_name>
-    <foreground_color>
-      <color red="91" green="108" blue="124" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="11.0" style="REGULAR" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-  </widget>
-  <widget type="combo" version="2.0.0">
-    <name>Trigger</name>
-    <x>230</x>
-    <y>448</y>
-    <width>215</width>
-    <height>36</height>
-    <pv_name>$(P):$(R):Trigger</pv_name>
-    <background_color>
-      <color red="255" green="255" blue="255" />
-    </background_color>
-    <transparent>false</transparent>
-    <foreground_color>
-      <color red="32" green="48" blue="66" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="15.0" style="REGULAR" />
-    </font>
-    <items_from_pv>true</items_from_pv>
-    <enabled>false</enabled>
-    <tooltip>Switch this signal immediately. Off opens all inputs on this multiplexer.</tooltip>
-    <rules>
-      <rule name="Control available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CanWrite</pv_name>
-      </rule>
-    </rules>
-  </widget>
-  <widget type="textupdate" version="2.0.0">
-    <name>TriggerReadback</name>
-    <x>470</x>
-    <y>448</y>
-    <width>220</width>
-    <height>36</height>
-    <pv_name>$(P):$(R):TriggerReadback</pv_name>
-    <foreground_color>
-      <color red="32" green="48" blue="66" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="17.0" style="BOLD" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-  </widget>
-  <widget type="textupdate" version="2.0.0">
-    <name>TriggerState</name>
-    <x>720</x>
-    <y>443</y>
-    <width>200</width>
-    <height>30</height>
-    <pv_name>$(P):$(R):TriggerState</pv_name>
-    <foreground_color>
-      <color red="32" green="48" blue="66" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="14.0" style="BOLD" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-    <rules>
-      <rule name="State color" prop_id="foreground_color" out_exp="false">
-        <exp bool_exp="pv0 == 0">
-          <value>
-            <color red="91" green="108" blue="124" />
-          </value>
-        </exp>
-        <exp bool_exp="pv0 == 1">
-          <value>
-            <color red="91" green="108" blue="124" />
-          </value>
-        </exp>
-        <exp bool_exp="pv0 == 2">
-          <value>
-            <color red="32" green="151" blue="92" />
-          </value>
-        </exp>
-        <exp bool_exp="pv0 == 3">
-          <value>
-            <color red="227" green="159" blue="35" />
-          </value>
-        </exp>
-        <exp bool_exp="pv0 &gt;= 4">
-          <value>
-            <color red="200" green="51" blue="61" />
-          </value>
-        </exp>
-      </rule>
-    </rules>
-  </widget>
-  <widget type="label" version="2.0.0">
-    <name>Channel</name>
-    <x>720</x>
-    <y>476</y>
-    <width>65</width>
-    <height>20</height>
-    <text>Channel</text>
-    <foreground_color>
-      <color red="91" green="108" blue="124" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="11.0" style="REGULAR" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-  </widget>
-  <widget type="textupdate" version="2.0.0">
-    <name>TriggerChannel</name>
-    <x>790</x>
-    <y>474</y>
-    <width>55</width>
-    <height>22</height>
-    <pv_name>$(P):$(R):TriggerChannel</pv_name>
-    <foreground_color>
-      <color red="91" green="108" blue="124" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="11.0" style="REGULAR" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-  </widget>
   <widget type="label" version="2.0.0">
     <name>Last switch</name>
     <x>24</x>
-    <y>527</y>
+    <y>447</y>
     <width>110</width>
     <height>24</height>
     <text>Last switch</text>
@@ -807,7 +624,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>CommandStatus</name>
     <x>140</x>
-    <y>522</y>
+    <y>442</y>
     <width>795</width>
     <height>30</height>
     <pv_name>$(P):$(R):CommandStatus</pv_name>
@@ -822,7 +639,7 @@
   <widget type="label" version="2.0.0">
     <name>Error</name>
     <x>24</x>
-    <y>569</y>
+    <y>489</y>
     <width>100</width>
     <height>24</height>
     <text>Error</text>
@@ -837,7 +654,7 @@
   <widget type="textupdate" version="2.0.0">
     <name>LastErrorLong</name>
     <x>140</x>
-    <y>560</y>
+    <y>480</y>
     <width>795</width>
     <height>42</height>
     <pv_name>$(P):$(R):LastErrorLong</pv_name>
@@ -853,7 +670,7 @@
   <widget type="label" version="2.0.0">
     <name>Selections switch immediately. Off disconnects all inputs on the selected multiplexer.</name>
     <x>24</x>
-    <y>615</y>
+    <y>535</y>
     <width>910</width>
     <height>22</height>
     <text>Selections switch immediately. Off disconnects all inputs on the selected multiplexer.</text>
@@ -898,12 +715,12 @@
     <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="label" version="2.0.0">
-    <name>4 flags - video only</name>
+    <name>5 flags - video only</name>
     <x>35</x>
     <y>164</y>
     <width>180</width>
     <height>22</height>
-    <text>4 flags - video only</text>
+    <text>5 flags - video only</text>
     <foreground_color>
       <color red="91" green="108" blue="124" />
     </foreground_color>

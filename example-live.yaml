@@ -32,3 +32,6 @@ ptli_muxes:
   tt: 4
   tr: 15
   area: 5
+  inj_tt: 13
+  inj_tr: 9
+  inj_area: 20

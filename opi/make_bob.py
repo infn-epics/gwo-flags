@@ -15,7 +15,7 @@ def screen():
         E.SubElement(E.SubElement(parent,name),'color',red=str(rgb[0]),green=str(rgb[1]),blue=str(rgb[2]))
     def font(parent,size=14,bold=False):
         E.SubElement(E.SubElement(parent,'font'),'font',family='Liberation Sans',size=str(float(size)),style='BOLD' if bold else 'REGULAR')
-    for key,value in dict(name='GWO signal routing',width=960,height=526).items():prop(root,key,value)
+    for key,value in dict(name='GWO signal routing',width=960,height=446).items():prop(root,key,value)
     color(root,'background_color',GREY)
     def widget(kind,name,x,y,w,h,pv=None,text=None,bg=None,fg=INK,size=14,bold=False):
         v=E.SubElement(root,'widget',type=kind,version='2.0.0')
@@ -40,7 +40,8 @@ def screen():
     label('Readback age',775,83,100,size=12);v=update('DataAge',875,80,65,size=13);prop(v,'precision',1);prop(v,'show_units','true')
     for text,x,w in [('Signal',35,170),('Select',230,215),('Actual',470,220),('Status',720,200)]:
         label(text,x,119,w,size=12,bold=True,fg=MUTED)
-    for i,(name,title) in enumerate([('SLM','Acc. SLM'),('Monitor','Monitor'),('Trigger','Trigger')]):
+    # Only the muxes of CD-15 Table 1: the Trigger mux (GWO42002) is not in it.
+    for i,(name,title) in enumerate([('SLM','Acc. SLM'),('Monitor','Monitor')]):
         y=150+i*80
         widget('rectangle',name+'Card',20,y,920,70,bg=WHITE)
         label(title,35,y+9,180,28,bold=True,size=16)
@@ -60,19 +61,19 @@ def screen():
             color(E.SubElement(rule,'exp',bool_exp=values),'value',rgb)
         label('Channel',720,y+41,65,20,size=11,fg=MUTED)
         update(name+'Channel',790,y+39,55,22,size=11,fg=MUTED)
-    label('Last switch',24,402,110,size=12,bold=True,fg=MUTED)
-    update('CommandStatus',140,397,795,30,size=14)
-    label('Error',24,444,100,size=12,bold=True,fg=MUTED)
-    error=update('LastErrorLong',140,435,795,42,size=12,fg=RED);prop(error,'format',6)
-    label('Selections switch immediately. Off disconnects all inputs on the selected multiplexer.',24,490,910,22,size=12,fg=MUTED)
+    label('Last switch',24,322,110,size=12,bold=True,fg=MUTED)
+    update('CommandStatus',140,317,795,30,size=14)
+    label('Error',24,364,100,size=12,bold=True,fg=MUTED)
+    error=update('LastErrorLong',140,355,795,42,size=12,fg=RED);prop(error,'format',6)
+    label('Selections switch immediately. Off disconnects all inputs on the selected multiplexer.',24,410,910,22,size=12,fg=MUTED)
     # Add a dedicated route selector; keep the individual mux controls below.
-    root.find('height').text='651'
+    root.find('height').text='571'
     for w in root.findall('widget'):
         y=w.find('y')
         if y is not None and int(y.text)>=119:y.text=str(int(y.text)+125)
     widget('rectangle','pTLiCard',20,119,920,104,bg=WHITE)
     label('pTLi video',35,131,180,28,bold=True,size=17)
-    label('4 flags - video only',35,164,180,22,size=11,fg=MUTED)
+    label('5 flags - video only',35,164,180,22,size=11,fg=MUTED)
     combo=widget('combo','Camera',230,135,215,36,pv='Camera',bg=WHITE,size=15)
     prop(combo,'items_from_pv','true');prop(combo,'enabled','false')
     prop(combo,'tooltip','Route the selected flag camera through all three muxes to SPIRICON. Does not move the flag. Off disconnects only the analyzer.')

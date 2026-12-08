@@ -152,7 +152,7 @@ def test_ptli_camera_over_ca():
     assert _wait(lambda: get('CameraAvailable') == 1)
     put('Camera',0)
     assert _wait(lambda: get('CameraReadback') == 1)
-    for index in range(1,5):
+    for index in range(1,6):
         put('Camera', index)
         assert _wait(lambda: get('CameraReadback') == index+1)
         assert get('MonitorReadback') == 4  # Acc. Ext

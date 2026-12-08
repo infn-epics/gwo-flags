@@ -12,5 +12,7 @@ def test_opi_pvs_match_config():
     for pv in display.findall('.//pv_name'):
         assert pv.text.startswith('$(P):$(R):')
         assert pv.text.removeprefix('$(P):$(R):') in names
+    # only the signals of CD-15 Table 1
+    assert not [p.text for p in display.findall('.//pv_name') if 'Trigger' in p.text]
     assert {w.findtext('pv_name') for w in display.findall('.//widget') if w.get('type')=='combo'} == {
-        '$(P):$(R):'+n for n in ('SLM','Monitor','Trigger','Camera')}
+        '$(P):$(R):'+n for n in ('SLM','Monitor','Camera')}

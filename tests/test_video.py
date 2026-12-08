@@ -13,6 +13,7 @@ def driver():
     ('FL2TT001',[(4,1),(5,4),(2,3)]),
     ('FL2TR001',[(15,3),(5,3),(2,3)]),
     ('FL2TR002',[(15,4),(5,3),(2,3)]),
+    ('FL2A2001',[(15,6),(5,3),(2,3)]),
 ])
 def test_all_camera_routes_and_monitor_consistency(name,path):
     d=driver();before=len(d.transport.commands);d.write('Camera',name)
@@ -69,3 +70,27 @@ def test_startup_adopts_complete_route_without_sending_writes():
         d.transport.channels[address]=channel
     assert d.read(['Camera','CameraReadback','Monitor'])=={'Camera':2,'CameraReadback':3,'Monitor':3}
     assert not any(c.startswith(b'W') for c in d.transport.commands)
+
+
+SITE={'tt':4,'tr':15,'area':5,'inj_tt':13,'inj_tr':9,'inj_area':20}
+
+
+@pytest.mark.parametrize('name,inj',[
+    ('FL2TT002',[(13,4),(20,1)]),('FL2TT001',[(13,5),(20,1)]),
+    ('FL2TR001',[(9,3),(20,2)]),('FL2TR002',[(9,4),(20,2)]),
+    ('FL2A2001',[(9,6),(20,2)]),
+])
+def test_both_camera_trees_are_switched_and_confirmed(name,inj):
+    dev=device();dev.ptli_muxes=SITE
+    d=GWODriver(dev);d.connect();d.read([]);d.write('Camera',name)
+    assert d.video_routes[name][3:]==inj
+    assert all(d.transport.channels[a]==c for a,c in d.video_routes[name])
+    route=d.read(['CameraRoute','CameraState'])
+    assert route['CameraState']==2 and 'INJ' in route['CameraRoute'] and len(route['CameraRoute'])<=39
+    d.transport.channels[20]=0  # INJ tree elsewhere: no longer the whole route
+    assert d.read(['CameraReadback'])=={'CameraReadback':0}
+
+
+def test_inj_muxes_are_all_or_none_and_distinct():
+    with pytest.raises(ValueError):video.routes({'tt':4,'tr':15,'area':5,'inj_tt':13},10,3)
+    with pytest.raises(ValueError):video.routes({**SITE,'inj_tr':15},10,3)
