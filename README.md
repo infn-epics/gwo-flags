@@ -4,6 +4,15 @@ EPICS CA/PVA IOC on epik8s-pyioc, iocmng and pythonSoftIOC, with direct TCP
 communication through a Moxa serial server. No VISA, Memcached, DCS mailbox,
 command strings in PVs, or operator-side scripts are needed.
 
+## Legacy VME flag control
+
+The LabVIEW application also controls pneumatic flag insertion/retraction,
+limit switches and two lamps through VME digital I/O. See
+[Legacy VME flag motion and illumination](docs/legacy-vme.md) for the DCS
+command path, exact pTLi port/bit assignments, full FL1 database map, historical
+controller ownership and the missing driver details needed to reproduce motion.
+The current IOC's camera selector routes video only.
+
 ## Run the simulator
 
 ```sh
