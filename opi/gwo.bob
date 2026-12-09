@@ -273,12 +273,12 @@
     <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="label" version="2.0.0">
-    <name>27 cameras - video only</name>
+    <name>35 cameras - video only</name>
     <x>35</x>
     <y>195</y>
     <width>180</width>
     <height>22</height>
-    <text>27 cameras - video only</text>
+    <text>35 cameras - video only</text>
     <foreground_color>
       <color red="91" green="108" blue="124" />
     </foreground_color>
@@ -445,8 +445,10 @@
       <item>FL1TT001</item>
       <item>FL1TT002</item>
       <item>FL1TT003</item>
-      <item>FL2TT001</item>
-      <item>FL2TT002</item>
+      <item>FL2TT001 Inj</item>
+      <item>FL2TT001 Ext</item>
+      <item>FL2TT002 Inj</item>
+      <item>FL2TT002 Ext</item>
     </items>
     <tooltip>Route a TT flag camera to SPIRICON. Does not move the flag. Off disconnects only the analyzer.</tooltip>
     <rules>
@@ -492,10 +494,14 @@
     <visible>false</visible>
     <items>
       <item>Off</item>
-      <item>FL2TL001</item>
-      <item>FL2TL002</item>
-      <item>FL2TR001</item>
-      <item>FL2TR002</item>
+      <item>FL2TL001 Inj</item>
+      <item>FL2TL001 Ext</item>
+      <item>FL2TL002 Inj</item>
+      <item>FL2TL002 Ext</item>
+      <item>FL2TR001 Inj</item>
+      <item>FL2TR001 Ext</item>
+      <item>FL2TR002 Inj</item>
+      <item>FL2TR002 Ext</item>
     </items>
     <tooltip>Route a TL / TR flag camera to SPIRICON. Does not move the flag. Off disconnects only the analyzer.</tooltip>
     <rules>
@@ -541,8 +547,10 @@
     <visible>false</visible>
     <items>
       <item>Off</item>
-      <item>FL2A1001</item>
-      <item>FL2A2001</item>
+      <item>FL2A1001 Inj</item>
+      <item>FL2A1001 Ext</item>
+      <item>FL2A2001 Inj</item>
+      <item>FL2A2001 Ext</item>
     </items>
     <tooltip>Route a Accumulator flag camera to SPIRICON. Does not move the flag. Off disconnects only the analyzer.</tooltip>
     <rules>

@@ -125,7 +125,7 @@ never replays a switch. Steady readbacks do not establish device acquisition fre
 
 The package registers devtype `gwo`. Use `start: pyioc-run`, CA and PVA,
 and a `devices:` list for the epik8s launcher. Image:
-`ghcr.io/infn-epics/gwo-flags:0.5.0`. Version tags trigger tests, Docker build
+`ghcr.io/infn-epics/gwo-flags:0.5.2`. Version tags trigger tests, Docker build
 and GHCR publication in `.github/workflows/ci.yml`.
 
 ```sh
@@ -186,7 +186,8 @@ readback. The pictures on the monitors were not checked by the test.
 `Camera` is an enum: Off, FL2TT002, FL2TT001, FL2TR001, FL2TR002, FL2A2001.
 `CameraReadback` adds Unknown first. `CameraState`, `CameraRoute`,
 `CameraAvailable` and `CameraCanWrite` report actual routing and availability.
-It is kept for existing clients; the OPI uses `Video`.
+It is kept for existing clients and selects the `Ext` source of these flags;
+the OPI uses `Video`.
 
 ## All flag cameras, by zone
 
@@ -202,13 +203,20 @@ and can be written on a read-only IOC.
 | Linac | FL1TS001, FL1L1001, V11L1002, FL1L2001, FL1L2002, BPFTM001 | GWO01001 12 / 1..6 | Linac |
 | BTF | FL1TB001, FL1TB002 | GWO18001 13 / 2, 3 -> GWO19001 20 / 1 | Acc. Inj |
 | TT | FL1TT001..003 | GWO18002 4 / 3..5 -> 5 / 4 | Acc. Ext |
-| TT | FL2TT001, FL2TT002 | as in the pTLi table, both trees | Acc. Ext |
-| TL / TR | FL2TL001, FL2TL002, FL2TR001, FL2TR002 | GWO15002 15 / 1..4 -> 5 / 3, INJ 9 / 1..4 -> 20 / 2 | Acc. Ext |
-| Accumulator | FL2A1001, FL2A2001 | GWO15002 15 / 5, 6 -> 5 / 3, INJ 9 / 5, 6 -> 20 / 2 | Acc. Ext |
+| TT | FL2TT001, FL2TT002 Inj / Ext | the two trees of the pTLi tables | Acc. Inj / Acc. Ext |
+| TL / TR | FL2TL001, FL2TL002, FL2TR001, FL2TR002 Inj / Ext | EXT 15 / 1..4 -> 5 / 3, INJ 9 / 1..4 -> 20 / 2 | Acc. Inj / Acc. Ext |
+| Accumulator | FL2A1001, FL2A2001 Inj / Ext | EXT 15 / 5, 6 -> 5 / 3, INJ 9 / 5, 6 -> 20 / 2 | Acc. Inj / Acc. Ext |
 | TP / PL | FL1TP001, FL1TP002 | GWO18003 19 / 1, 2 -> 5 / 5 | Acc. Ext |
 | TP / PL | FL1PL101 | 4 / 6 -> 5 / 4 | Acc. Ext |
 | TP / PL | V11PL001 | GWO19002 5 / 6 | Acc. Ext |
 | TE / EL | FL1TE001..003, FL1EL101 | GWO18003 19 / 3..6 -> 5 / 5 | Acc. Ext |
+
+The eight FL2 flags have a camera on each tree: V22 on the extraction tree
+(GWO19002, EXT ACC monitor) and V12 on the injection tree (GWO19001, INJ ACC
+monitor). `<flag> Ext` sends V22 to SPIRICON through final input Acc. Ext,
+`<flag> Inj` sends V12 through Acc. Inj. Both switch the two trees, so each
+monitor shows its own camera, and differ only in the final mux channel. The
+Inj sources need the `inj_*` muxes.
 
 Names are the DEVIL661 flags of each camera. V11L1002 and V11PL001 have no flag
 in that database and keep their camera name; BPFTM001 is camera V11TM001. The

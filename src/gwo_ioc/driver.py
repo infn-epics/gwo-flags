@@ -216,7 +216,7 @@ class GWODriver:
                     self.settings[name] = section['channels'].index(channels[name])
                 self.initialized.add(name)  # adopt once; never send startup writes
         actual_video = video.actual_source(self.video_routes, self.bus_channels)
-        actual_camera = video.CAMERAS.index(actual_video) if actual_video in video.CAMERAS else -1
+        actual_camera = video.camera_index(actual_video)
         if not self.video_initialized:
             if actual_video is not None:
                 self._set_video(actual_video)
@@ -243,8 +243,7 @@ class GWODriver:
                            name+'Address': section['address'], name+'Mismatch': int(mismatch),
                            name+'State': state})
         routing_video = self.pending is not None and self.pending[0] in ('Camera', 'Video')
-        requested_camera = (video.CAMERAS.index(self.video_requested)
-                            if self.video_requested in video.CAMERAS else -1)
+        requested_camera = video.camera_index(self.video_requested)
         def state(actual, requested):
             return (0 if self.video_routes is None else 3 if routing_video else
                     5 if actual is None or actual == -1 else 4 if actual != requested else
@@ -315,7 +314,7 @@ class GWODriver:
                     raise ValueError('Camera selection must be an integer enum index')
             if not 0 <= index < len(video.CAMERAS):
                 raise ValueError('Invalid pTLi camera selection')
-            name = video.CAMERAS[index]
+            name = video.camera_source(index)
         else:
             name = str(value).strip()
         if name not in self.video_routes:
