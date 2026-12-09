@@ -62,12 +62,16 @@ class DeviceIOC(TaskBase):
         # A camera command must run even when its requested value is unchanged:
         # manual mux controls may have changed the physical path in the meantime.
         camera = self.plugin_spec.inputs.pop("Camera")
+        source = self.plugin_spec.inputs.pop("Video")
         try:
             super().build_pvs()   # leaves the builder on this device's prefix
         finally:
             self.plugin_spec.inputs["Camera"] = camera
+            self.plugin_spec.inputs["Video"] = source
         self.pvs["Camera"] = builder.mbbOut("Camera", *camera.choices, initial_value=0,
             on_update=self._make_driver_put("Camera", camera), always_update=True)
+        self.pvs["Video"] = builder.stringOut("Video", initial_value="Off",
+            on_update=self._make_driver_put("Video", source), always_update=True)
         self.pvs["DataAge"] = builder.aIn("DataAge", initial_value=-1.0, EGU="s", PREC=1,
                                          HIGH=max(3*self.device.poll_period, 3*self.device.timeout), HSV="MINOR")
         self.pvs["Connected"] = builder.boolIn("Connected", initial_value=0, ZNAM="Disconnected",
@@ -82,8 +86,11 @@ class DeviceIOC(TaskBase):
             for name in ("CanWrite", "Busy", "DataValid", "CameraCanWrite", "CameraReadback", "CameraState"):
                 self.pvs[name].set(0)
                 self.link_values[name] = 0
-            self.pvs["CameraRoute"].set("Readback unavailable")
-            self.link_values["CameraRoute"] = "Readback unavailable"
+            for name, text in (("CameraRoute", "Readback unavailable"), ("VideoReadback", "Unknown")):
+                self.pvs[name].set(text)
+                self.link_values[name] = text
+            self.pvs["VideoState"].set(0)
+            self.link_values["VideoState"] = 0
             for selector in ("SLM", "Monitor", "Trigger"):
                 for suffix, value in (("Readback", 0), ("State", 0), ("Channel", -1), ("Mismatch", 0)):
                     self.pvs[selector+suffix].set(value)

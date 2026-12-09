@@ -125,7 +125,7 @@ never replays a switch. Steady readbacks do not establish device acquisition fre
 
 The package registers devtype `gwo`. Use `start: pyioc-run`, CA and PVA,
 and a `devices:` list for the epik8s launcher. Image:
-`ghcr.io/infn-epics/gwo-flags:0.4.0`. Version tags trigger tests, Docker build
+`ghcr.io/infn-epics/gwo-flags:0.5.0`. Version tags trigger tests, Docker build
 and GHCR publication in `.github/workflows/ci.yml`.
 
 ```sh
@@ -186,11 +186,45 @@ readback. The pictures on the monitors were not checked by the test.
 `Camera` is an enum: Off, FL2TT002, FL2TT001, FL2TR001, FL2TR002, FL2A2001.
 `CameraReadback` adds Unknown first. `CameraState`, `CameraRoute`,
 `CameraAvailable` and `CameraCanWrite` report actual routing and availability.
-The OPI labels this control pTLi video and retains the individual selectors below.
+It is kept for existing clients; the OPI uses `Video`.
+
+## All flag cameras, by zone
+
+`Video` (string) routes any camera of the DEVIL661 tree to SPIRICON, with the
+same rules as `Camera`. `VideoReadback` is the source whose whole route the
+muxes show (`Off` or `Unknown`), `VideoState` uses the `CameraState` states.
+`VideoZone` only chooses which cameras the panel lists. A selection, or the
+route found at startup, sets it to that camera's zone. It never switches a mux
+and can be written on a read-only IOC.
+
+| Zone | Cameras | Path to the final mux (address / channel) | Final input |
+| --- | --- | --- | --- |
+| Linac | FL1TS001, FL1L1001, V11L1002, FL1L2001, FL1L2002, BPFTM001 | GWO01001 12 / 1..6 | Linac |
+| BTF | FL1TB001, FL1TB002 | GWO18001 13 / 2, 3 -> GWO19001 20 / 1 | Acc. Inj |
+| TT | FL1TT001..003 | GWO18002 4 / 3..5 -> 5 / 4 | Acc. Ext |
+| TT | FL2TT001, FL2TT002 | as in the pTLi table, both trees | Acc. Ext |
+| TL / TR | FL2TL001, FL2TL002, FL2TR001, FL2TR002 | GWO15002 15 / 1..4 -> 5 / 3, INJ 9 / 1..4 -> 20 / 2 | Acc. Ext |
+| Accumulator | FL2A1001, FL2A2001 | GWO15002 15 / 5, 6 -> 5 / 3, INJ 9 / 5, 6 -> 20 / 2 | Acc. Ext |
+| TP / PL | FL1TP001, FL1TP002 | GWO18003 19 / 1, 2 -> 5 / 5 | Acc. Ext |
+| TP / PL | FL1PL101 | 4 / 6 -> 5 / 4 | Acc. Ext |
+| TP / PL | V11PL001 | GWO19002 5 / 6 | Acc. Ext |
+| TE / EL | FL1TE001..003, FL1EL101 | GWO18003 19 / 3..6 -> 5 / 5 | Acc. Ext |
+
+Names are the DEVIL661 flags of each camera. V11L1002 and V11PL001 have no flag
+in that database and keep their camera name; BPFTM001 is camera V11TM001. The
+zones group flags by their name code. The Linac cameras need `linac: 12`, the
+TP and TE cameras `te: 19`, the BTF cameras the `inj_*` muxes:
+
+```yaml
+ptli_muxes: {tt: 4, tr: 15, area: 5, te: 19, inj_tt: 13, inj_tr: 9, inj_area: 20, linac: 12}
+```
+
+A camera whose muxes are not configured is refused. Each configured mux is read
+every poll.
 
 A camera selection writes leaf, area and final muxes in order, then the INJ muxes, skipping stages
 already correct, and confirms only when fresh R readbacks match all of them.
-The Monitor setting is kept consistent with Acc. Ext. Partial failures are
+The Monitor setting is kept consistent with the final input of the camera. Partial failures are
 reported without retry or rollback. Startup/reconnection never writes a route.
 Manual changes to Monitor can invalidate a previously selected pTLi path; the
 camera readback then becomes Unknown/Not routed rather than claiming success.

@@ -147,18 +147,20 @@ class GWODriver:
         self.simulated = bool(device.simulate)
         self.routing = routing_table(device.routing, self.simulated)
         monitor = self.routing['Monitor']
-        self.video_routes = video.routes(getattr(device, 'ptli_muxes', {}), monitor['address'],
-            monitor['channels'][CHOICES['Monitor'].index('Acc. Ext')], simulate=self.simulated)
+        final = {n: monitor['channels'][CHOICES['Monitor'].index(n)] for n in ('Linac', 'Acc. Inj', 'Acc. Ext')}
+        self.video_routes = video.routes(getattr(device, 'ptli_muxes', {}), monitor['address'], final,
+                                         simulate=self.simulated)
         addresses = {section['address'] for section in self.routing.values()}
         if self.video_routes:
             video_addresses = {a for route in self.video_routes.values() for a, _ in route}
             if (video_addresses - {monitor['address']}) & addresses:
-                raise ValueError('pTLi upstream muxes must not overlap SLM/Trigger mux addresses')
+                raise ValueError('Video upstream muxes must not overlap SLM/Trigger mux addresses')
             addresses |= video_addresses
         self.bus_addresses = sorted(addresses)
         self.bus_channels = {}
-        self.camera_requested = 0
-        self.camera_initialized = False
+        self.video_requested = 'Off'
+        self.video_zone = 0
+        self.video_initialized = False
         self.transport = transport if transport is not None else (
             SimulatedTransport(self.routing) if self.simulated else
             SocketTransport(device.server, device.port, device.timeout, device.character_delay))
@@ -213,14 +215,15 @@ class GWODriver:
                 if channels[name] in section['channels']:
                     self.settings[name] = section['channels'].index(channels[name])
                 self.initialized.add(name)  # adopt once; never send startup writes
-        actual_camera = video.actual_selection(self.video_routes, self.bus_channels)
-        if not self.camera_initialized:
-            if actual_camera >= 0:
-                self.camera_requested = actual_camera
-            self.camera_initialized = True
+        actual_video = video.actual_source(self.video_routes, self.bus_channels)
+        actual_camera = video.CAMERAS.index(actual_video) if actual_video in video.CAMERAS else -1
+        if not self.video_initialized:
+            if actual_video is not None:
+                self._set_video(actual_video)
+            self.video_initialized = True  # adopt once; never send startup writes
         if self.pending:
             name, channel = self.pending
-            confirmed = (actual_camera == channel if name == 'Camera' else channels[name] == channel)
+            confirmed = (actual_video == channel if name in ('Camera', 'Video') else channels[name] == channel)
             if confirmed:
                 self.status, self.pending = f'{name}: confirmed', None
             elif time.monotonic() >= self.deadline:
@@ -239,20 +242,31 @@ class GWODriver:
             values.update({name+'Readback': index+1, name+'Channel': channel,
                            name+'Address': section['address'], name+'Mismatch': int(mismatch),
                            name+'State': state})
-        camera_state = (0 if self.video_routes is None else
-                        3 if self.pending and self.pending[0] == 'Camera' else
-                        5 if actual_camera < 0 else
-                        4 if actual_camera != self.camera_requested else
-                        1 if actual_camera == 0 else 2)
-        values.update(Camera=self.camera_requested, CameraReadback=actual_camera+1,
-            CameraState=camera_state, CameraAvailable=int(self.video_routes is not None),
+        routing_video = self.pending is not None and self.pending[0] in ('Camera', 'Video')
+        requested_camera = (video.CAMERAS.index(self.video_requested)
+                            if self.video_requested in video.CAMERAS else -1)
+        def state(actual, requested):
+            return (0 if self.video_routes is None else 3 if routing_video else
+                    5 if actual is None or actual == -1 else 4 if actual != requested else
+                    1 if actual in (0, 'Off') else 2)
+        values.update(Camera=max(requested_camera, 0), CameraReadback=actual_camera+1,
+            CameraState=state(actual_camera, requested_camera),
+            CameraAvailable=int(self.video_routes is not None),
             CameraCanWrite=int(self.video_routes is not None and values['CanWrite']),
-            CameraRoute=video.describe(self.video_routes, actual_camera))
+            CameraRoute=video.describe(self.video_routes, actual_video),
+            Video=self.video_requested, VideoReadback=actual_video or 'Unknown',
+            VideoState=state(actual_video, self.video_requested), VideoZone=self.video_zone)
         return {n: values[n] for n in names if n in values}
 
     def write(self, name, value):
-        if name == 'Camera':
-            return self._write_camera(value)
+        if name == 'VideoZone':   # display filter only: no hardware access
+            index = int(value)
+            if not 0 <= index < len(video.ZONE_NAMES):
+                raise ValueError('Invalid video zone')
+            self.video_zone = index
+            return None
+        if name in ('Camera', 'Video'):
+            return self._write_video(name, value)
         if name not in CHOICES:
             raise PermissionError(f'{name} is read only')
         if isinstance(value, str) and value in CHOICES[name]:
@@ -284,29 +298,40 @@ class GWODriver:
         self.deadline = time.monotonic() + self.device.command_timeout
         self.status = f'{name}: awaiting readback'
 
-    def _write_camera(self, value):
+    def _set_video(self, name):
+        self.video_requested = name
+        if name in video.ZONE_OF:
+            self.video_zone = video.ZONE_NAMES.index(video.ZONE_OF[name])
+
+    def _write_video(self, pv, value):
         if self.video_routes is None:
-            raise PermissionError('pTLi mux addresses are not configured')
-        if isinstance(value, str) and value in video.CAMERAS:
-            index = video.CAMERAS.index(value)
+            raise PermissionError('Video mux addresses are not configured')
+        if pv == 'Camera':
+            if isinstance(value, str) and value in video.CAMERAS:
+                index = video.CAMERAS.index(value)
+            else:
+                index = int(value)
+                if index != float(value):
+                    raise ValueError('Camera selection must be an integer enum index')
+            if not 0 <= index < len(video.CAMERAS):
+                raise ValueError('Invalid pTLi camera selection')
+            name = video.CAMERAS[index]
         else:
-            index = int(value)
-            if index != float(value):
-                raise ValueError('Camera selection must be an integer enum index')
-        if not 0 <= index < len(video.CAMERAS):
-            raise ValueError('Invalid pTLi camera selection')
+            name = str(value).strip()
+        if name not in self.video_routes:
+            raise ValueError(f'{name or "empty"}: not a routed video source')
         if not self.writable:
             raise PermissionError('Live writes are disabled in IOC configuration')
         if not self.fresh or time.monotonic()-self.last_good > max(3*self.device.poll_period, self.device.timeout):
             raise ConnectionError('Fresh mux readbacks are required before routing video')
         if self.pending:
             raise RuntimeError('A previous switch is awaiting readback')
-        self.camera_requested = index
-        self.camera_initialized = True
+        self._set_video(name)
+        self.video_initialized = True
         # Keep the existing final-mux selection PV consistent with the new route.
-        self.settings['Monitor'] = 0 if index == 0 else CHOICES['Monitor'].index('Acc. Ext')
+        self.settings['Monitor'] = 0 if name == 'Off' else CHOICES['Monitor'].index(video.final_input(name))
         try:
-            for address, channel in self.video_routes[video.CAMERAS[index]]:
+            for address, channel in self.video_routes[name]:
                 if self.bus_channels.get(address) == channel:
                     continue
                 command = protocol.select(address, channel)
@@ -314,11 +339,11 @@ class GWODriver:
         except Exception:
             self.fresh = False
             self.transport.close()
-            self.status = 'Camera: partial route unconfirmed'
+            self.status = f'{pv}: partial route unconfirmed'
             raise  # no retry or rollback of a partially applied physical route
-        self.pending = 'Camera', index
+        self.pending = pv, name
         self.deadline = time.monotonic() + self.device.command_timeout
-        self.status = 'Camera: awaiting route readback'
+        self.status = f'{pv}: awaiting route readback'
 
     def command(self, name):
         raise PermissionError(f'{name}: use selection PVs')

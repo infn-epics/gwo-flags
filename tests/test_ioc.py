@@ -162,3 +162,21 @@ def test_ptli_camera_over_ca():
     put('Camera',0)
     assert _wait(lambda: get('CameraReadback') == 1)
     assert get('MonitorReadback') == 1  # analyzer Off
+
+
+def test_every_zone_over_ca():
+    from gwo_ioc import video
+    for zone, names in video.ZONES:
+        for name in (names[0], names[-1]):
+            put('Video', name)
+            assert _wait(lambda: get('VideoReadback') == name), name
+            assert get('VideoState') == 2
+            assert get('VideoZone') == video.ZONE_NAMES.index(zone)
+            assert get('MonitorReadback') == 1 + ('Off', 'Linac', 'Acc. Inj', 'Acc. Ext').index(video.final_input(name))
+    put('VideoZone', 0)  # display only: the route stays
+    assert _wait(lambda: get('VideoZone') == 0)
+    assert get('VideoReadback') == 'FL1EL101'
+    assert epics.caput(P + 'Video', 'FL9XX001', wait=True, timeout=5) == 1
+    assert _wait(lambda: get('LastError') != '')
+    put('Video', 'Off')
+    assert _wait(lambda: get('VideoReadback') == 'Off')

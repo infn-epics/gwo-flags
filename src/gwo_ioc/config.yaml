@@ -44,6 +44,24 @@ arguments:
       - FL2TR002
       - FL2A2001
       value: 0
+    Video:
+      type: string
+      source: driver
+      access: rw
+      value: 'Off'
+    VideoZone:
+      type: enum
+      source: driver
+      access: rw
+      choices:
+      - Linac
+      - BTF
+      - TT
+      - TL / TR
+      - Accumulator
+      - TP / PL
+      - TE / EL
+      value: 0
   outputs:
     SLMReadback:
       type: enum
@@ -225,3 +243,18 @@ arguments:
       type: string
       source: driver
       value: ''
+    VideoReadback:
+      type: string
+      source: driver
+      value: Unknown
+    VideoState:
+      type: enum
+      source: driver
+      choices:
+      - Unknown
+      - 'Off'
+      - Selected
+      - Switching
+      - Mismatch
+      - Not routed
+      value: 0

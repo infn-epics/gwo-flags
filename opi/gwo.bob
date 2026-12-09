@@ -2,7 +2,7 @@
 <display version="2.0.0">
   <name>GWO signal routing</name>
   <width>960</width>
-  <height>571</height>
+  <height>431</height>
   <background_color>
     <color red="237" green="242" blue="247" />
   </background_color>
@@ -183,7 +183,7 @@
   <widget type="label" version="2.0.0">
     <name>Signal</name>
     <x>35</x>
-    <y>244</y>
+    <y>119</y>
     <width>170</width>
     <height>24</height>
     <text>Signal</text>
@@ -198,7 +198,7 @@
   <widget type="label" version="2.0.0">
     <name>Select</name>
     <x>230</x>
-    <y>244</y>
+    <y>119</y>
     <width>215</width>
     <height>24</height>
     <text>Select</text>
@@ -213,7 +213,7 @@
   <widget type="label" version="2.0.0">
     <name>Actual</name>
     <x>470</x>
-    <y>244</y>
+    <y>119</y>
     <width>220</width>
     <height>24</height>
     <text>Actual</text>
@@ -228,7 +228,7 @@
   <widget type="label" version="2.0.0">
     <name>Status</name>
     <x>720</x>
-    <y>244</y>
+    <y>119</y>
     <width>200</width>
     <height>24</height>
     <text>Status</text>
@@ -241,11 +241,11 @@
     <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="rectangle" version="2.0.0">
-    <name>SLMCard</name>
+    <name>VideoCard</name>
     <x>20</x>
-    <y>275</y>
+    <y>150</y>
     <width>920</width>
-    <height>70</height>
+    <height>134</height>
     <background_color>
       <color red="255" green="255" blue="255" />
     </background_color>
@@ -258,27 +258,27 @@
     </font>
   </widget>
   <widget type="label" version="2.0.0">
-    <name>Acc. SLM</name>
+    <name>Flag video</name>
     <x>35</x>
-    <y>284</y>
+    <y>162</y>
     <width>180</width>
     <height>28</height>
-    <text>Acc. SLM</text>
+    <text>Flag video</text>
     <foreground_color>
       <color red="32" green="48" blue="66" />
     </foreground_color>
     <font>
-      <font family="Liberation Sans" size="16.0" style="BOLD" />
+      <font family="Liberation Sans" size="17.0" style="BOLD" />
     </font>
     <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="label" version="2.0.0">
-    <name>Address</name>
+    <name>27 cameras - video only</name>
     <x>35</x>
-    <y>316</y>
-    <width>70</width>
-    <height>20</height>
-    <text>Address</text>
+    <y>195</y>
+    <width>180</width>
+    <height>22</height>
+    <text>27 cameras - video only</text>
     <foreground_color>
       <color red="91" green="108" blue="124" />
     </foreground_color>
@@ -287,13 +287,13 @@
     </font>
     <vertical_alignment>1</vertical_alignment>
   </widget>
-  <widget type="textupdate" version="2.0.0">
-    <name>SLMAddress</name>
-    <x>105</x>
-    <y>314</y>
-    <width>65</width>
+  <widget type="label" version="2.0.0">
+    <name>Zone</name>
+    <x>35</x>
+    <y>221</y>
+    <width>60</width>
     <height>22</height>
-    <pv_name>$(P):$(R):SLMAddress</pv_name>
+    <text>Zone</text>
     <foreground_color>
       <color red="91" green="108" blue="124" />
     </foreground_color>
@@ -303,12 +303,32 @@
     <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="combo" version="2.0.0">
-    <name>SLM</name>
+    <name>VideoZone</name>
+    <x>95</x>
+    <y>217</y>
+    <width>125</width>
+    <height>30</height>
+    <pv_name>$(P):$(R):VideoZone</pv_name>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+    <transparent>false</transparent>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="REGULAR" />
+    </font>
+    <items_from_pv>true</items_from_pv>
+    <tooltip>Choose the zone whose cameras are listed. Does not switch any multiplexer.</tooltip>
+  </widget>
+  <widget type="combo" version="2.0.0">
+    <name>Video Linac</name>
     <x>230</x>
-    <y>288</y>
+    <y>166</y>
     <width>215</width>
     <height>36</height>
-    <pv_name>$(P):$(R):SLM</pv_name>
+    <pv_name>$(P):$(R):Video</pv_name>
     <background_color>
       <color red="255" green="255" blue="255" />
     </background_color>
@@ -319,438 +339,21 @@
     <font>
       <font family="Liberation Sans" size="15.0" style="REGULAR" />
     </font>
-    <items_from_pv>true</items_from_pv>
+    <items_from_pv>false</items_from_pv>
     <enabled>false</enabled>
-    <tooltip>Switch this signal immediately. Off opens all inputs on this multiplexer.</tooltip>
+    <visible>false</visible>
+    <items>
+      <item>Off</item>
+      <item>FL1TS001</item>
+      <item>FL1L1001</item>
+      <item>V11L1002</item>
+      <item>FL1L2001</item>
+      <item>FL1L2002</item>
+      <item>BPFTM001</item>
+    </items>
+    <tooltip>Route a Linac flag camera to SPIRICON. Does not move the flag. Off disconnects only the analyzer.</tooltip>
     <rules>
-      <rule name="Control available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CanWrite</pv_name>
-      </rule>
-    </rules>
-  </widget>
-  <widget type="textupdate" version="2.0.0">
-    <name>SLMReadback</name>
-    <x>470</x>
-    <y>288</y>
-    <width>220</width>
-    <height>36</height>
-    <pv_name>$(P):$(R):SLMReadback</pv_name>
-    <foreground_color>
-      <color red="32" green="48" blue="66" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="17.0" style="BOLD" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-  </widget>
-  <widget type="textupdate" version="2.0.0">
-    <name>SLMState</name>
-    <x>720</x>
-    <y>283</y>
-    <width>200</width>
-    <height>30</height>
-    <pv_name>$(P):$(R):SLMState</pv_name>
-    <foreground_color>
-      <color red="32" green="48" blue="66" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="14.0" style="BOLD" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-    <rules>
-      <rule name="State color" prop_id="foreground_color" out_exp="false">
-        <exp bool_exp="pv0 == 0">
-          <value>
-            <color red="91" green="108" blue="124" />
-          </value>
-        </exp>
-        <exp bool_exp="pv0 == 1">
-          <value>
-            <color red="91" green="108" blue="124" />
-          </value>
-        </exp>
-        <exp bool_exp="pv0 == 2">
-          <value>
-            <color red="32" green="151" blue="92" />
-          </value>
-        </exp>
-        <exp bool_exp="pv0 == 3">
-          <value>
-            <color red="227" green="159" blue="35" />
-          </value>
-        </exp>
-        <exp bool_exp="pv0 &gt;= 4">
-          <value>
-            <color red="200" green="51" blue="61" />
-          </value>
-        </exp>
-      </rule>
-    </rules>
-  </widget>
-  <widget type="label" version="2.0.0">
-    <name>Channel</name>
-    <x>720</x>
-    <y>316</y>
-    <width>65</width>
-    <height>20</height>
-    <text>Channel</text>
-    <foreground_color>
-      <color red="91" green="108" blue="124" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="11.0" style="REGULAR" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-  </widget>
-  <widget type="textupdate" version="2.0.0">
-    <name>SLMChannel</name>
-    <x>790</x>
-    <y>314</y>
-    <width>55</width>
-    <height>22</height>
-    <pv_name>$(P):$(R):SLMChannel</pv_name>
-    <foreground_color>
-      <color red="91" green="108" blue="124" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="11.0" style="REGULAR" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-  </widget>
-  <widget type="rectangle" version="2.0.0">
-    <name>MonitorCard</name>
-    <x>20</x>
-    <y>355</y>
-    <width>920</width>
-    <height>70</height>
-    <background_color>
-      <color red="255" green="255" blue="255" />
-    </background_color>
-    <transparent>false</transparent>
-    <foreground_color>
-      <color red="32" green="48" blue="66" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="14.0" style="REGULAR" />
-    </font>
-  </widget>
-  <widget type="label" version="2.0.0">
-    <name>Monitor</name>
-    <x>35</x>
-    <y>364</y>
-    <width>180</width>
-    <height>28</height>
-    <text>Monitor</text>
-    <foreground_color>
-      <color red="32" green="48" blue="66" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="16.0" style="BOLD" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-  </widget>
-  <widget type="label" version="2.0.0">
-    <name>Address</name>
-    <x>35</x>
-    <y>396</y>
-    <width>70</width>
-    <height>20</height>
-    <text>Address</text>
-    <foreground_color>
-      <color red="91" green="108" blue="124" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="11.0" style="REGULAR" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-  </widget>
-  <widget type="textupdate" version="2.0.0">
-    <name>MonitorAddress</name>
-    <x>105</x>
-    <y>394</y>
-    <width>65</width>
-    <height>22</height>
-    <pv_name>$(P):$(R):MonitorAddress</pv_name>
-    <foreground_color>
-      <color red="91" green="108" blue="124" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="11.0" style="REGULAR" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-  </widget>
-  <widget type="combo" version="2.0.0">
-    <name>Monitor</name>
-    <x>230</x>
-    <y>368</y>
-    <width>215</width>
-    <height>36</height>
-    <pv_name>$(P):$(R):Monitor</pv_name>
-    <background_color>
-      <color red="255" green="255" blue="255" />
-    </background_color>
-    <transparent>false</transparent>
-    <foreground_color>
-      <color red="32" green="48" blue="66" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="15.0" style="REGULAR" />
-    </font>
-    <items_from_pv>true</items_from_pv>
-    <enabled>false</enabled>
-    <tooltip>Switch this signal immediately. Off opens all inputs on this multiplexer.</tooltip>
-    <rules>
-      <rule name="Control available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CanWrite</pv_name>
-      </rule>
-    </rules>
-  </widget>
-  <widget type="textupdate" version="2.0.0">
-    <name>MonitorReadback</name>
-    <x>470</x>
-    <y>368</y>
-    <width>220</width>
-    <height>36</height>
-    <pv_name>$(P):$(R):MonitorReadback</pv_name>
-    <foreground_color>
-      <color red="32" green="48" blue="66" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="17.0" style="BOLD" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-  </widget>
-  <widget type="textupdate" version="2.0.0">
-    <name>MonitorState</name>
-    <x>720</x>
-    <y>363</y>
-    <width>200</width>
-    <height>30</height>
-    <pv_name>$(P):$(R):MonitorState</pv_name>
-    <foreground_color>
-      <color red="32" green="48" blue="66" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="14.0" style="BOLD" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-    <rules>
-      <rule name="State color" prop_id="foreground_color" out_exp="false">
-        <exp bool_exp="pv0 == 0">
-          <value>
-            <color red="91" green="108" blue="124" />
-          </value>
-        </exp>
-        <exp bool_exp="pv0 == 1">
-          <value>
-            <color red="91" green="108" blue="124" />
-          </value>
-        </exp>
-        <exp bool_exp="pv0 == 2">
-          <value>
-            <color red="32" green="151" blue="92" />
-          </value>
-        </exp>
-        <exp bool_exp="pv0 == 3">
-          <value>
-            <color red="227" green="159" blue="35" />
-          </value>
-        </exp>
-        <exp bool_exp="pv0 &gt;= 4">
-          <value>
-            <color red="200" green="51" blue="61" />
-          </value>
-        </exp>
-      </rule>
-    </rules>
-  </widget>
-  <widget type="label" version="2.0.0">
-    <name>Channel</name>
-    <x>720</x>
-    <y>396</y>
-    <width>65</width>
-    <height>20</height>
-    <text>Channel</text>
-    <foreground_color>
-      <color red="91" green="108" blue="124" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="11.0" style="REGULAR" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-  </widget>
-  <widget type="textupdate" version="2.0.0">
-    <name>MonitorChannel</name>
-    <x>790</x>
-    <y>394</y>
-    <width>55</width>
-    <height>22</height>
-    <pv_name>$(P):$(R):MonitorChannel</pv_name>
-    <foreground_color>
-      <color red="91" green="108" blue="124" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="11.0" style="REGULAR" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-  </widget>
-  <widget type="label" version="2.0.0">
-    <name>Last switch</name>
-    <x>24</x>
-    <y>447</y>
-    <width>110</width>
-    <height>24</height>
-    <text>Last switch</text>
-    <foreground_color>
-      <color red="91" green="108" blue="124" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="12.0" style="BOLD" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-  </widget>
-  <widget type="textupdate" version="2.0.0">
-    <name>CommandStatus</name>
-    <x>140</x>
-    <y>442</y>
-    <width>795</width>
-    <height>30</height>
-    <pv_name>$(P):$(R):CommandStatus</pv_name>
-    <foreground_color>
-      <color red="32" green="48" blue="66" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="14.0" style="REGULAR" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-  </widget>
-  <widget type="label" version="2.0.0">
-    <name>Error</name>
-    <x>24</x>
-    <y>489</y>
-    <width>100</width>
-    <height>24</height>
-    <text>Error</text>
-    <foreground_color>
-      <color red="91" green="108" blue="124" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="12.0" style="BOLD" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-  </widget>
-  <widget type="textupdate" version="2.0.0">
-    <name>LastErrorLong</name>
-    <x>140</x>
-    <y>480</y>
-    <width>795</width>
-    <height>42</height>
-    <pv_name>$(P):$(R):LastErrorLong</pv_name>
-    <foreground_color>
-      <color red="200" green="51" blue="61" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="12.0" style="REGULAR" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-    <format>6</format>
-  </widget>
-  <widget type="label" version="2.0.0">
-    <name>Selections switch immediately. Off disconnects all inputs on the selected multiplexer.</name>
-    <x>24</x>
-    <y>535</y>
-    <width>910</width>
-    <height>22</height>
-    <text>Selections switch immediately. Off disconnects all inputs on the selected multiplexer.</text>
-    <foreground_color>
-      <color red="91" green="108" blue="124" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="12.0" style="REGULAR" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-  </widget>
-  <widget type="rectangle" version="2.0.0">
-    <name>pTLiCard</name>
-    <x>20</x>
-    <y>119</y>
-    <width>920</width>
-    <height>104</height>
-    <background_color>
-      <color red="255" green="255" blue="255" />
-    </background_color>
-    <transparent>false</transparent>
-    <foreground_color>
-      <color red="32" green="48" blue="66" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="14.0" style="REGULAR" />
-    </font>
-  </widget>
-  <widget type="label" version="2.0.0">
-    <name>pTLi video</name>
-    <x>35</x>
-    <y>131</y>
-    <width>180</width>
-    <height>28</height>
-    <text>pTLi video</text>
-    <foreground_color>
-      <color red="32" green="48" blue="66" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="17.0" style="BOLD" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-  </widget>
-  <widget type="label" version="2.0.0">
-    <name>5 flags - video only</name>
-    <x>35</x>
-    <y>164</y>
-    <width>180</width>
-    <height>22</height>
-    <text>5 flags - video only</text>
-    <foreground_color>
-      <color red="91" green="108" blue="124" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="11.0" style="REGULAR" />
-    </font>
-    <vertical_alignment>1</vertical_alignment>
-  </widget>
-  <widget type="combo" version="2.0.0">
-    <name>Camera</name>
-    <x>230</x>
-    <y>135</y>
-    <width>215</width>
-    <height>36</height>
-    <pv_name>$(P):$(R):Camera</pv_name>
-    <background_color>
-      <color red="255" green="255" blue="255" />
-    </background_color>
-    <transparent>false</transparent>
-    <foreground_color>
-      <color red="32" green="48" blue="66" />
-    </foreground_color>
-    <font>
-      <font family="Liberation Sans" size="15.0" style="REGULAR" />
-    </font>
-    <items_from_pv>true</items_from_pv>
-    <enabled>false</enabled>
-    <tooltip>Route the selected flag camera through all three muxes to SPIRICON. Does not move the flag. Off disconnects only the analyzer.</tooltip>
-    <rules>
-      <rule name="Camera routing available" prop_id="enabled" out_exp="false">
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
         <exp bool_exp="pv0 == 1">
           <value>true</value>
         </exp>
@@ -759,15 +362,315 @@
         </exp>
         <pv_name>$(P):$(R):CameraCanWrite</pv_name>
       </rule>
+      <rule name="Zone shown" prop_id="visible" out_exp="false">
+        <exp bool_exp="pv0 == 0">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 0">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):VideoZone</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="combo" version="2.0.0">
+    <name>Video BTF</name>
+    <x>230</x>
+    <y>166</y>
+    <width>215</width>
+    <height>36</height>
+    <pv_name>$(P):$(R):Video</pv_name>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+    <transparent>false</transparent>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="15.0" style="REGULAR" />
+    </font>
+    <items_from_pv>false</items_from_pv>
+    <enabled>false</enabled>
+    <visible>false</visible>
+    <items>
+      <item>Off</item>
+      <item>FL1TB001</item>
+      <item>FL1TB002</item>
+    </items>
+    <tooltip>Route a BTF flag camera to SPIRICON. Does not move the flag. Off disconnects only the analyzer.</tooltip>
+    <rules>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
+      <rule name="Zone shown" prop_id="visible" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):VideoZone</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="combo" version="2.0.0">
+    <name>Video TT</name>
+    <x>230</x>
+    <y>166</y>
+    <width>215</width>
+    <height>36</height>
+    <pv_name>$(P):$(R):Video</pv_name>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+    <transparent>false</transparent>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="15.0" style="REGULAR" />
+    </font>
+    <items_from_pv>false</items_from_pv>
+    <enabled>false</enabled>
+    <visible>false</visible>
+    <items>
+      <item>Off</item>
+      <item>FL1TT001</item>
+      <item>FL1TT002</item>
+      <item>FL1TT003</item>
+      <item>FL2TT001</item>
+      <item>FL2TT002</item>
+    </items>
+    <tooltip>Route a TT flag camera to SPIRICON. Does not move the flag. Off disconnects only the analyzer.</tooltip>
+    <rules>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
+      <rule name="Zone shown" prop_id="visible" out_exp="false">
+        <exp bool_exp="pv0 == 2">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 2">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):VideoZone</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="combo" version="2.0.0">
+    <name>Video TL / TR</name>
+    <x>230</x>
+    <y>166</y>
+    <width>215</width>
+    <height>36</height>
+    <pv_name>$(P):$(R):Video</pv_name>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+    <transparent>false</transparent>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="15.0" style="REGULAR" />
+    </font>
+    <items_from_pv>false</items_from_pv>
+    <enabled>false</enabled>
+    <visible>false</visible>
+    <items>
+      <item>Off</item>
+      <item>FL2TL001</item>
+      <item>FL2TL002</item>
+      <item>FL2TR001</item>
+      <item>FL2TR002</item>
+    </items>
+    <tooltip>Route a TL / TR flag camera to SPIRICON. Does not move the flag. Off disconnects only the analyzer.</tooltip>
+    <rules>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
+      <rule name="Zone shown" prop_id="visible" out_exp="false">
+        <exp bool_exp="pv0 == 3">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 3">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):VideoZone</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="combo" version="2.0.0">
+    <name>Video Accumulator</name>
+    <x>230</x>
+    <y>166</y>
+    <width>215</width>
+    <height>36</height>
+    <pv_name>$(P):$(R):Video</pv_name>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+    <transparent>false</transparent>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="15.0" style="REGULAR" />
+    </font>
+    <items_from_pv>false</items_from_pv>
+    <enabled>false</enabled>
+    <visible>false</visible>
+    <items>
+      <item>Off</item>
+      <item>FL2A1001</item>
+      <item>FL2A2001</item>
+    </items>
+    <tooltip>Route a Accumulator flag camera to SPIRICON. Does not move the flag. Off disconnects only the analyzer.</tooltip>
+    <rules>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
+      <rule name="Zone shown" prop_id="visible" out_exp="false">
+        <exp bool_exp="pv0 == 4">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 4">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):VideoZone</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="combo" version="2.0.0">
+    <name>Video TP / PL</name>
+    <x>230</x>
+    <y>166</y>
+    <width>215</width>
+    <height>36</height>
+    <pv_name>$(P):$(R):Video</pv_name>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+    <transparent>false</transparent>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="15.0" style="REGULAR" />
+    </font>
+    <items_from_pv>false</items_from_pv>
+    <enabled>false</enabled>
+    <visible>false</visible>
+    <items>
+      <item>Off</item>
+      <item>FL1TP001</item>
+      <item>FL1TP002</item>
+      <item>FL1PL101</item>
+      <item>V11PL001</item>
+    </items>
+    <tooltip>Route a TP / PL flag camera to SPIRICON. Does not move the flag. Off disconnects only the analyzer.</tooltip>
+    <rules>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
+      <rule name="Zone shown" prop_id="visible" out_exp="false">
+        <exp bool_exp="pv0 == 5">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 5">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):VideoZone</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="combo" version="2.0.0">
+    <name>Video TE / EL</name>
+    <x>230</x>
+    <y>166</y>
+    <width>215</width>
+    <height>36</height>
+    <pv_name>$(P):$(R):Video</pv_name>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+    <transparent>false</transparent>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="15.0" style="REGULAR" />
+    </font>
+    <items_from_pv>false</items_from_pv>
+    <enabled>false</enabled>
+    <visible>false</visible>
+    <items>
+      <item>Off</item>
+      <item>FL1TE001</item>
+      <item>FL1TE002</item>
+      <item>FL1TE003</item>
+      <item>FL1EL101</item>
+    </items>
+    <tooltip>Route a TE / EL flag camera to SPIRICON. Does not move the flag. Off disconnects only the analyzer.</tooltip>
+    <rules>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
+      <rule name="Zone shown" prop_id="visible" out_exp="false">
+        <exp bool_exp="pv0 == 6">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 6">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):VideoZone</pv_name>
+      </rule>
     </rules>
   </widget>
   <widget type="textupdate" version="2.0.0">
-    <name>CameraReadback</name>
+    <name>VideoReadback</name>
     <x>470</x>
-    <y>135</y>
+    <y>166</y>
     <width>220</width>
     <height>36</height>
-    <pv_name>$(P):$(R):CameraReadback</pv_name>
+    <pv_name>$(P):$(R):VideoReadback</pv_name>
     <foreground_color>
       <color red="32" green="48" blue="66" />
     </foreground_color>
@@ -777,12 +680,12 @@
     <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="textupdate" version="2.0.0">
-    <name>CameraState</name>
+    <name>VideoState</name>
     <x>720</x>
-    <y>135</y>
+    <y>166</y>
     <width>200</width>
     <height>30</height>
-    <pv_name>$(P):$(R):CameraState</pv_name>
+    <pv_name>$(P):$(R):VideoState</pv_name>
     <foreground_color>
       <color red="32" green="48" blue="66" />
     </foreground_color>
@@ -791,7 +694,7 @@
     </font>
     <vertical_alignment>1</vertical_alignment>
     <rules>
-      <rule name="Camera state color" prop_id="foreground_color" out_exp="false">
+      <rule name="Video state color" prop_id="foreground_color" out_exp="false">
         <exp bool_exp="pv0 &lt; 2">
           <value>
             <color red="91" green="108" blue="124" />
@@ -823,7 +726,7 @@
   <widget type="label" version="2.0.0">
     <name>Route</name>
     <x>230</x>
-    <y>185</y>
+    <y>254</y>
     <width>55</width>
     <height>22</height>
     <text>Route</text>
@@ -838,10 +741,86 @@
   <widget type="textupdate" version="2.0.0">
     <name>CameraRoute</name>
     <x>290</x>
-    <y>181</y>
+    <y>250</y>
     <width>630</width>
     <height>28</height>
     <pv_name>$(P):$(R):CameraRoute</pv_name>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Last switch</name>
+    <x>24</x>
+    <y>307</y>
+    <width>110</width>
+    <height>24</height>
+    <text>Last switch</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>CommandStatus</name>
+    <x>140</x>
+    <y>302</y>
+    <width>795</width>
+    <height>30</height>
+    <pv_name>$(P):$(R):CommandStatus</pv_name>
+    <foreground_color>
+      <color red="32" green="48" blue="66" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Error</name>
+    <x>24</x>
+    <y>349</y>
+    <width>100</width>
+    <height>24</height>
+    <text>Error</text>
+    <foreground_color>
+      <color red="91" green="108" blue="124" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="BOLD" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>LastErrorLong</name>
+    <x>140</x>
+    <y>340</y>
+    <width>795</width>
+    <height>42</height>
+    <pv_name>$(P):$(R):LastErrorLong</pv_name>
+    <foreground_color>
+      <color red="200" green="51" blue="61" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="12.0" style="REGULAR" />
+    </font>
+    <vertical_alignment>1</vertical_alignment>
+    <format>6</format>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Pick a zone, then a camera: it is switched immediately. Off disconnects only the analyzer.</name>
+    <x>24</x>
+    <y>395</y>
+    <width>910</width>
+    <height>22</height>
+    <text>Pick a zone, then a camera: it is switched immediately. Off disconnects only the analyzer.</text>
     <foreground_color>
       <color red="91" green="108" blue="124" />
     </foreground_color>
