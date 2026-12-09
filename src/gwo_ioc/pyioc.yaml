@@ -3,7 +3,7 @@ name: gwo
 description: GWO diagnostic signal multiplexer control
 devgroup: diag
 image: ghcr.io/infn-epics/gwo-flags
-version: 0.5.0
+version: 0.5.1
 entrypoint: gwo_ioc.ioc:run
 protocols:
 - ca
