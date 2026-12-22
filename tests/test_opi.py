@@ -58,3 +58,9 @@ def test_every_flag_has_one_row_with_move_lights_and_its_video():
     sources=[w.find('actions/action/value').text for w in widgets if w.find("actions/action/pv_name") is not None
              and w.find('actions/action/pv_name').text=='$(P):$(R):Video']
     assert sorted(sources)==sorted(video.SOURCES[1:])
+
+
+def test_each_widget_has_one_rules_block():
+    # Phoebus keeps a single <rules>: a second one silently drops the first (e.g. the zone visibility)
+    display=ET.parse(ROOT/'opi/gwo.bob')
+    assert not [w.findtext('name') for w in display.findall('.//widget') if len(w.findall('rules'))>1]

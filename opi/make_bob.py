@@ -152,7 +152,7 @@ def screen():
                 action=E.SubElement(E.SubElement(b,'actions'),'action',type='write_pv')
                 prop(action,'pv_name',PV+'Video');prop(action,'value',source);prop(action,'description',f'Video {source}')
                 prop(b,'text',text);prop(b,'tooltip',f'Route {source} to SPIRICON')
-                rule=E.SubElement(E.SubElement(b,'rules'),'rule',name='Video routing available',prop_id='enabled',out_exp='false')
+                rule=E.SubElement(b.find('rules'),'rule',name='Video routing available',prop_id='enabled',out_exp='false')
                 for expression,value in [('pv0 == 1','true'),('pv0 != 1','false')]:
                     prop(E.SubElement(rule,'exp',bool_exp=expression),'value',value)
                 prop(rule,'pv_name',PV+'CameraCanWrite');prop(b,'enabled','false')

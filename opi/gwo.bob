@@ -1300,6 +1300,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -1311,17 +1320,6 @@
     </actions>
     <text>Video</text>
     <tooltip>Route FL1TS001 to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -1711,6 +1709,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -1722,17 +1729,6 @@
     </actions>
     <text>Video</text>
     <tooltip>Route FL1L1001 to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -1815,6 +1811,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -1826,17 +1831,6 @@
     </actions>
     <text>Video</text>
     <tooltip>Route V11L1002 to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -2226,6 +2220,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -2237,17 +2240,6 @@
     </actions>
     <text>Video</text>
     <tooltip>Route FL1L2001 to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -2637,6 +2629,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -2648,17 +2649,6 @@
     </actions>
     <text>Video</text>
     <tooltip>Route FL1L2002 to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -3048,6 +3038,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -3059,17 +3058,6 @@
     </actions>
     <text>Video</text>
     <tooltip>Route BPFTM001 to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -3459,6 +3447,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -3470,17 +3467,6 @@
     </actions>
     <text>Video</text>
     <tooltip>Route FL1TB001 to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -3870,6 +3856,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -3881,17 +3876,6 @@
     </actions>
     <text>Video</text>
     <tooltip>Route FL1TB002 to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -4281,6 +4265,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -4292,17 +4285,6 @@
     </actions>
     <text>Video</text>
     <tooltip>Route FL1TT001 to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -4692,6 +4674,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -4703,17 +4694,6 @@
     </actions>
     <text>Video</text>
     <tooltip>Route FL1TT002 to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -5103,6 +5083,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -5114,17 +5103,6 @@
     </actions>
     <text>Video</text>
     <tooltip>Route FL1TT003 to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -5514,6 +5492,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -5525,17 +5512,6 @@
     </actions>
     <text>Inj</text>
     <tooltip>Route FL2TT001 Inj to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="action_button" version="2.0.0">
@@ -5564,6 +5540,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -5575,17 +5560,6 @@
     </actions>
     <text>Ext</text>
     <tooltip>Route FL2TT001 Ext to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -5975,6 +5949,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -5986,17 +5969,6 @@
     </actions>
     <text>Inj</text>
     <tooltip>Route FL2TT002 Inj to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="action_button" version="2.0.0">
@@ -6025,6 +5997,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -6036,17 +6017,6 @@
     </actions>
     <text>Ext</text>
     <tooltip>Route FL2TT002 Ext to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -6436,6 +6406,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -6447,17 +6426,6 @@
     </actions>
     <text>Inj</text>
     <tooltip>Route FL2TL001 Inj to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="action_button" version="2.0.0">
@@ -6486,6 +6454,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -6497,17 +6474,6 @@
     </actions>
     <text>Ext</text>
     <tooltip>Route FL2TL001 Ext to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -6897,6 +6863,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -6908,17 +6883,6 @@
     </actions>
     <text>Inj</text>
     <tooltip>Route FL2TL002 Inj to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="action_button" version="2.0.0">
@@ -6947,6 +6911,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -6958,17 +6931,6 @@
     </actions>
     <text>Ext</text>
     <tooltip>Route FL2TL002 Ext to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -7358,6 +7320,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -7369,17 +7340,6 @@
     </actions>
     <text>Inj</text>
     <tooltip>Route FL2TR001 Inj to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="action_button" version="2.0.0">
@@ -7408,6 +7368,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -7419,17 +7388,6 @@
     </actions>
     <text>Ext</text>
     <tooltip>Route FL2TR001 Ext to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -7819,6 +7777,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -7830,17 +7797,6 @@
     </actions>
     <text>Inj</text>
     <tooltip>Route FL2TR002 Inj to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="action_button" version="2.0.0">
@@ -7869,6 +7825,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -7880,17 +7845,6 @@
     </actions>
     <text>Ext</text>
     <tooltip>Route FL2TR002 Ext to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -8280,6 +8234,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -8291,17 +8254,6 @@
     </actions>
     <text>Inj</text>
     <tooltip>Route FL2A1001 Inj to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="action_button" version="2.0.0">
@@ -8330,6 +8282,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -8341,17 +8302,6 @@
     </actions>
     <text>Ext</text>
     <tooltip>Route FL2A1001 Ext to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -8741,6 +8691,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -8752,17 +8711,6 @@
     </actions>
     <text>Inj</text>
     <tooltip>Route FL2A2001 Inj to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="action_button" version="2.0.0">
@@ -8791,6 +8739,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -8802,17 +8759,6 @@
     </actions>
     <text>Ext</text>
     <tooltip>Route FL2A2001 Ext to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -9202,6 +9148,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -9213,17 +9168,6 @@
     </actions>
     <text>Video</text>
     <tooltip>Route FL1TP001 to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -9613,6 +9557,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -9624,17 +9577,6 @@
     </actions>
     <text>Video</text>
     <tooltip>Route FL1TP002 to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -10024,6 +9966,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -10035,17 +9986,6 @@
     </actions>
     <text>Video</text>
     <tooltip>Route FL1PL101 to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -10128,6 +10068,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -10139,17 +10088,6 @@
     </actions>
     <text>Video</text>
     <tooltip>Route V11PL001 to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -10539,6 +10477,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -10550,17 +10497,6 @@
     </actions>
     <text>Video</text>
     <tooltip>Route FL1TE001 to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -10950,6 +10886,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -10961,17 +10906,6 @@
     </actions>
     <text>Video</text>
     <tooltip>Route FL1TE002 to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -11361,6 +11295,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -11372,17 +11315,6 @@
     </actions>
     <text>Video</text>
     <tooltip>Route FL1TE003 to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
@@ -11772,6 +11704,15 @@
         </exp>
         <pv_name>$(P):$(R):VideoZone</pv_name>
       </rule>
+      <rule name="Video routing available" prop_id="enabled" out_exp="false">
+        <exp bool_exp="pv0 == 1">
+          <value>true</value>
+        </exp>
+        <exp bool_exp="pv0 != 1">
+          <value>false</value>
+        </exp>
+        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
+      </rule>
     </rules>
     <visible>false</visible>
     <actions>
@@ -11783,17 +11724,6 @@
     </actions>
     <text>Video</text>
     <tooltip>Route FL1EL101 to SPIRICON</tooltip>
-    <rules>
-      <rule name="Video routing available" prop_id="enabled" out_exp="false">
-        <exp bool_exp="pv0 == 1">
-          <value>true</value>
-        </exp>
-        <exp bool_exp="pv0 != 1">
-          <value>false</value>
-        </exp>
-        <pv_name>$(P):$(R):CameraCanWrite</pv_name>
-      </rule>
-    </rules>
     <enabled>false</enabled>
   </widget>
   <widget type="label" version="2.0.0">
