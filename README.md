@@ -227,6 +227,13 @@ TP and TE cameras `te: 19`, the BTF cameras the `inj_*` muxes:
 ptli_muxes: {tt: 4, tr: 15, area: 5, te: 19, inj_tt: 13, inj_tr: 9, inj_area: 20, linac: 12}
 ```
 
+The panel also lists the flags of the selected zone, read from the RTEMS IOC
+on dante063 (`$(P):<flag>:`, VMIO12 driver): position, OUT and IN, the two
+lights with their readbacks, the last move and buttons that route the flag's
+camera (Inj and Ext for the FL2 flags). Move and light buttons stay disabled
+unless the flag's carrier (`$(P):<card>:`) is online and writable; the
+carrier of each flag is in `opi/make_bob.py`. FL1ELPSM has no camera.
+
 A camera whose muxes are not configured is refused. Each configured mux is read
 every poll.
 
